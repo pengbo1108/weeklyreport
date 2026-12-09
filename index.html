@@ -125,7 +125,6 @@
   html[data-theme="project"] .cat-head { padding:12px 18px; }
   html[data-theme="project"] .cat-pill { font-size:17px; padding:5px 16px; }
   html[data-theme="project"] .cat-head .cat-count { font-size:16px; }
-  html[data-theme="project"] .cat-head .cat-tip { font-size:14px; }
   html[data-theme="project"] .bu-chip { font-size:16px; padding:4px 12px; }
   html[data-theme="project"] .tech-chips i { font-size:15px; padding:4px 12px; }
   html[data-theme="project"] .card h3 { font-size:24px; }
@@ -268,7 +267,6 @@
     box-shadow: 0 3px 10px rgba(20,30,60,.05);
   }
   .cat-head .cat-count { font-size: 12px; color: var(--ink-2); }
-  .cat-head .cat-tip { margin-left: auto; font-size: 11px; color: var(--ink-2); opacity: .8; }
   .cat-pill {
     display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px;
     padding: 3px 12px; border-radius: var(--radius-pill);
@@ -1089,8 +1087,7 @@ function renderTeam() {
       const ghead = document.createElement("div");
       ghead.className = "cat-head cat-" + catKey;
       ghead.innerHTML = '<span class="cat-name cat-' + catKey + '">' + CATS[catKey].label + "</span>" +
-        '<span class="cat-count">' + items.length + " 项</span>" +
-        '<span class="cat-tip">' + (catKey === "result" ? "已完成成果" : catKey === "progress" ? "进行中工作" : "风险与问题") + "</span>";
+        '<span class="cat-count">' + items.length + " 项</span>";
       group.appendChild(ghead);
       const mas = document.createElement("div");
       mas.className = "masonry";
