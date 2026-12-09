@@ -344,10 +344,10 @@
 
   /* ---------- 悬浮时钟（右上角） ---------- */
   #clock {
-    position: fixed; right: 16px; top: 12px; z-index: 100;
+    position: fixed; right: 16px; top: 10px; z-index: 100;
     width: 216px; border-radius: 16px; overflow: hidden;
     cursor: move; user-select: none; touch-action: none;
-    display: flex; flex-direction: column; max-height: calc(var(--header-h) - 16px);
+    display: flex; flex-direction: column; height: calc(var(--header-h) - 12px); max-height: calc(var(--header-h) - 12px);
     background: linear-gradient(155deg, rgba(59,74,126,.58) 0%, rgba(38,48,92,.64) 100%); color: #eef2f8;
     backdrop-filter: blur(16px) saturate(1.25); -webkit-backdrop-filter: blur(16px) saturate(1.25);
     box-shadow: 0 10px 30px rgba(20,28,60,.28);
@@ -388,7 +388,12 @@
   #clock .c-btns button:hover { background: rgba(255,255,255,.16); }
   #clock .c-btns button:disabled { opacity: .35; cursor: not-allowed; }
   #clock.collapsed .c-extra { display: none; }
-  #clock.collapsed { width: 188px; }
+  #clock.collapsed .c-ring, #clock.collapsed .c-btns { display: none; }
+  #clock.collapsed .c-lab, #clock.collapsed #btnClockHome { display: none; }
+  #clock.collapsed .c-head { justify-content: space-between; }
+  #clock.collapsed { width: 188px; height: auto; max-height: none; }
+  #clock .c-wall { display: none; text-align: center; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; color: #e8eefb; padding: 4px 12px 12px; }
+  #clock.collapsed .c-wall { display: block; }
 
   /* 桌面端为右上角时钟预留空间 */
   @media (min-width: 900px) {
@@ -461,7 +466,7 @@
   .card.nav-flash { box-shadow: 0 0 0 3px var(--brand-soft), var(--shadow-hover); }
 
   /* ---------- V1.5：时钟环形进度 ---------- */
-  #clock .c-ring { position: relative; flex: 1 1 auto; min-height: 50px; width: 118px; height: 96px; margin: 0 auto; }
+  #clock .c-ring { position: relative; flex: 1 1 auto; min-height: 50px; width: 128px; height: 100px; margin: 0 auto; }
   #clock .c-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
   #clock .ring-bg { fill: none; stroke: rgba(255,255,255,.10); stroke-width: 8; }
   #clock .ring-fg { fill: none; stroke: #4ade80; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .25s linear, stroke .2s; }
@@ -485,7 +490,7 @@
   .src-body { font-size: 12.5px; line-height: 1.7; color: var(--body); margin-top: 6px; }
   .src-body[hidden] { display: none; }
   .lab-summary { display: inline-flex; gap: 6px; flex-wrap: wrap; }
-  .lab-summary .sm { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: var(--radius-pill); background: var(--cat); color: var(--cat-ink); }
+  .lab-summary .sm { font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--cat); color: var(--cat-ink); }
   .lab-time { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
   .edit-cats { display: flex; flex-direction: column; gap: 6px; }
   .edit-cats .ec-label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
@@ -500,7 +505,7 @@
   html[data-theme="project"] .card-section .sec-label { font-size: 16px; }
   html[data-theme="project"] .src-body { font-size: 16px; }
   html[data-theme="project"] .src-toggle { font-size: 15px; }
-  html[data-theme="project"] .lab-summary .sm { font-size: 15px; padding: 4px 12px; }
+  html[data-theme="project"] .lab-summary .sm { font-size: 17px; padding: 4px 12px; }
 
   /* ---------- V1.5：无障碍 ---------- */
   :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -564,6 +569,7 @@
     <button class="c-toggle" id="btnClockHome" title="重置到右上角">↗</button>
     <button class="c-toggle" id="cToggle" title="收起/展开">▾</button>
   </div>
+  <div class="c-wall" id="cWall">--:--:--</div>
   <div class="c-ring">
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
@@ -1322,7 +1328,17 @@ btnReset.onclick = () => {
 $("cToggle").onclick = () => {
   clockEl.classList.toggle("collapsed");
   $("cToggle").textContent = clockEl.classList.contains("collapsed") ? "▴" : "▾";
+  tickWall();
 };
+/* 收起态：仅显示当前真实时间（不显示倒计时；后台 Lab 计时仍持续，展开即恢复） */
+const cWall = $("cWall");
+function tickWall() {
+  if (!cWall) return;
+  const d = new Date();
+  cWall.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, "0")).join(":");
+}
+tickWall();
+setInterval(tickWall, 1000);
 
 /* ---------- 时钟拖动定位（鼠标/触摸，位置持久化） ---------- */
 const CLOCK_POS_KEY = "wm-clock-pos";
