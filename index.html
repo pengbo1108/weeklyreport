@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 公司周会汇报 V1.8：新增会议录音（连续录音 + Lab 时间轴），会后导出音频与纪要JSON供线下处理 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -513,6 +514,45 @@
     html { scroll-behavior: auto; }
     * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   }
+
+  /* ---------- V1.8：会议录音面板 ---------- */
+  .rec-panel { position: fixed; left: 18px; bottom: 70px; z-index: 95; width: 300px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-hover); padding: 14px 16px; }
+  .rec-panel[hidden] { display: none; }
+  .rec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rec-head h3 { font-size: 15px; font-weight: var(--head-weight); flex: 1; }
+  .rec-close { background: none; border: none; color: var(--ink-2); cursor: pointer; font-size: 15px; }
+  .rec-close:hover { color: var(--over); }
+  .rec-min { background: none; border: none; color: var(--ink-2); cursor: pointer; font-size: 15px; line-height: 1; }
+  .rec-min:hover { color: var(--brand); }
+  .rec-mini { position: fixed; left: 18px; bottom: 70px; z-index: 95; width: 18px; height: 18px; border-radius: 50%; background: #16a34a; border: none; cursor: pointer; box-shadow: 0 0 0 4px rgba(22,163,74,.22); animation: recblink 1.2s ease-in-out infinite; }
+  .rec-mini[hidden] { display: none; }
+  @keyframes recblink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.82); } }
+  .rec-status { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+  .rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #c3cad8; flex: none; }
+  .rec-dot.live { background: var(--over); animation: blink 1s infinite; }
+  .rec-dot.paused { background: var(--warn); }
+  .rec-time { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); margin-left: auto; }
+  .rec-lab { font-size: 12px; color: var(--ink-2); margin-bottom: 8px; }
+  .rec-level { height: 6px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+  .rec-level i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .08s linear; }
+  .rec-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .rec-btns button { flex: 1; min-width: 60px; padding: 7px 6px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .rec-btns button:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+  .rec-btns button:disabled { opacity: .4; cursor: not-allowed; }
+  .rec-btns .rec-start { background: var(--over); color: #fff; border-color: var(--over); }
+  .rec-btns .rec-stop { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  .rec-export { display: flex; gap: 6px; margin-bottom: 10px; }
+  .rec-export button { flex: 1; padding: 7px 6px; border-radius: var(--radius-sm); border: 1px solid var(--brand); background: var(--brand-soft); color: var(--brand); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .rec-export button:disabled { opacity: .4; cursor: not-allowed; border-color: var(--line); background: var(--panel-2); color: var(--ink-2); }
+  .rec-tl-title { font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+  .rec-tl { max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+  .rec-tl-item { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--panel-2); }
+  .rec-tl-item .nm { color: var(--ink); font-weight: 600; }
+  .rec-tl-item .du { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .rec-tl-item.current { background: var(--brand-soft); }
+  .tool-btn.rec-live { border-color: var(--over); color: var(--over); }
+  html[data-theme="project"] .rec-panel { width: 340px; }
+  html[data-theme="project"] .rec-time { font-size: 28px; }
 </style>
 </head>
 <body>
@@ -534,6 +574,7 @@
             <div class="theme-menu" id="exportMenu" hidden></div>
           </div>
           <button class="tool-btn" id="btnHelp" title="快捷键帮助（?）">⌨ 快捷键</button>
+          <button class="tool-btn" id="btnRec" title="会议录音">🎙 录音</button>
         </div>
       </div>
     </div>
@@ -552,7 +593,7 @@
     <div class="ov-stats" id="ovStats"></div>
     <div class="ov-teams" id="ovTeams"></div>
     <div class="ov-actions">
-      <span class="ov-hint">内容自动保存在本浏览器 · 卡片可编辑</span>
+      <span class="ov-hint">内容自动保存在本浏览器 · 卡片可编辑 · V1.8（含会议录音）</span>
       <button class="tool-btn" id="btnResetContent">恢复默认内容</button>
     </div>
   </div>
@@ -604,6 +645,26 @@
   </div>
 </div>
 <button id="backTop" class="back-top" title="回到顶部">↑</button>
+
+<!-- V1.8 会议录音面板 -->
+<div id="recPanel" class="rec-panel" hidden>
+  <div class="rec-head"><h3>🎙 会议录音</h3><button class="rec-min" id="recMin" title="最小化">—</button><button class="rec-close" id="recClose" title="关闭">✕</button></div>
+  <div class="rec-status"><span class="rec-dot" id="recDot"></span><span id="recState">未开始</span><span class="rec-time" id="recTime">00:00</span></div>
+  <div class="rec-lab">当前 Lab：<span id="recLab">—</span></div>
+  <div class="rec-level"><i id="recLevel"></i></div>
+  <div class="rec-btns">
+    <button class="rec-start" id="recStart">开始录音</button>
+    <button id="recPause" disabled>暂停</button>
+    <button class="rec-stop" id="recStop" disabled>停止</button>
+  </div>
+  <div class="rec-export">
+    <button id="recExpAudio" disabled>导出音频</button>
+    <button id="recExpJson" disabled>导出纪要JSON</button>
+  </div>
+  <div class="rec-tl-title">Lab 时间轴</div>
+  <div class="rec-tl" id="recTl"></div>
+</div>
+<button id="recMini" class="rec-mini" title="展开录音面板" hidden></button>
 
 <script>
 /* ================================================================
@@ -1133,6 +1194,7 @@ function switchTeam(i) {
   window.scrollTo({ top: 0, behavior: "auto" });
   requestAnimationFrame(updateActiveLab);
   updateClock();
+  recNoteLab();
 }
 
 /* ---------- 卡片编辑 ---------- */
@@ -1201,6 +1263,7 @@ function updateActiveLab() {
     state.paused = false;
     updateClock();
     refreshAllLabBadges();
+    recNoteLab();
   }
 }
 function updateCardFade() {
@@ -1665,6 +1728,105 @@ if (typeof ResizeObserver !== "undefined" && document.querySelector(".topbar")) 
   new ResizeObserver(syncHeaderHeight).observe(document.querySelector(".topbar"));
 }
 
+/* ---------- V1.8：会议录音（连续录音 + Lab 时间轴） ---------- */
+const rec = { active:false, paused:false, media:null, stream:null, chunks:[], startWall:0, pausedAccum:0, pauseStart:0, timeline:[], curSeg:null, mime:'', startedAtISO:'', stamp:'', finalMs:0, blob:null, audioCtx:null, analyser:null, levelTimer:null, uiTimer:null };
+function recStamp() { const d = new Date(); return d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '_' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0'); }
+function recAudioMs() { if (!rec.active) return rec.finalMs; const now = Date.now(); const paused = rec.pausedAccum + (rec.paused ? now - rec.pauseStart : 0); return Math.max(0, now - rec.startWall - paused); }
+function fmtClock(ms) { const s = Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+function labInfoFromId(id) { if (!id) return { labName:'未归属', teamName:'' }; const ti = parseInt(id.slice(1, id.indexOf('l')), 10); const li = parseInt(id.slice(id.indexOf('l')+1), 10); const team = CONFIG.teams[ti]; const lab = team && team.labs[li]; return { labName: lab ? lab.name : '未知', teamName: team ? team.name : '' }; }
+function recNoteLab() {
+  if (!rec.active) return;
+  const t = recAudioMs(); const id = state.activeLabId;
+  if (rec.curSeg && rec.curSeg.labId === id) return;
+  if (rec.curSeg) { rec.curSeg.endMs = t; rec.timeline.push(rec.curSeg); }
+  const info = labInfoFromId(id);
+  rec.curSeg = { labId:id, labName:info.labName, teamName:info.teamName, startMs:t, endMs:null };
+  renderRecTl();
+}
+async function recStart() {
+  if (rec.active) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { flashToast('当前环境不支持麦克风（需 HTTPS）'); return; }
+  if (typeof MediaRecorder === 'undefined') { flashToast('当前浏览器不支持 MediaRecorder'); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:true, noiseSuppression:true, autoGainControl:true } }); }
+  catch (e) { flashToast('无法访问麦克风：' + (e && e.name || e)); return; }
+  rec.stream = stream; rec.chunks = []; rec.timeline = []; rec.curSeg = null; rec.blob = null; rec.finalMs = 0; rec.pausedAccum = 0; rec.paused = false;
+  rec.stamp = recStamp(); rec.startedAtISO = new Date().toISOString();
+  rec.mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+  try { rec.media = rec.mime ? new MediaRecorder(stream, { mimeType:rec.mime, audioBitsPerSecond:128000 }) : new MediaRecorder(stream, { audioBitsPerSecond:128000 }); }
+  catch (e) { flashToast('录音初始化失败：' + e); stream.getTracks().forEach(t => t.stop()); return; }
+  rec.media.ondataavailable = e => { if (e.data && e.data.size) rec.chunks.push(e.data); };
+  rec.media.onstop = () => { rec.blob = new Blob(rec.chunks, { type: rec.mime || 'audio/webm' }); updateRecUI(); };
+  rec.startWall = Date.now(); rec.media.start(1000); rec.active = true;
+  recSetupLevel(stream); recNoteLab();
+  rec.uiTimer = setInterval(updateRecUI, 500);
+  updateRecUI(); flashToast('开始录音');
+}
+function recPause() { if (!rec.active || rec.paused) return; try { rec.media.pause(); } catch (e) {} rec.paused = true; rec.pauseStart = Date.now(); updateRecUI(); }
+function recResume() { if (!rec.active || !rec.paused) return; rec.pausedAccum += Date.now() - rec.pauseStart; try { rec.media.resume(); } catch (e) {} rec.paused = false; updateRecUI(); }
+function recStop() {
+  if (!rec.active) return;
+  rec.finalMs = recAudioMs();
+  if (rec.curSeg) { rec.curSeg.endMs = rec.finalMs; rec.timeline.push(rec.curSeg); rec.curSeg = null; }
+  try { rec.media.stop(); } catch (e) {}
+  rec.stream.getTracks().forEach(t => t.stop());
+  rec.active = false; rec.paused = false; recStopLevel();
+  if (rec.uiTimer) { clearInterval(rec.uiTimer); rec.uiTimer = null; }
+  renderRecTl(); updateRecUI(); flashToast('录音已停止，可导出');
+}
+function recSetupLevel(stream) {
+  try {
+    rec.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = rec.audioCtx.createMediaStreamSource(stream);
+    rec.analyser = rec.audioCtx.createAnalyser(); rec.analyser.fftSize = 512; src.connect(rec.analyser);
+    const buf = new Uint8Array(rec.analyser.frequencyBinCount);
+    rec.levelTimer = setInterval(() => {
+      if (!rec.analyser) return;
+      rec.analyser.getByteTimeDomainData(buf);
+      let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i]-128)/128; sum += v*v; }
+      const rms = Math.sqrt(sum/buf.length); const el = $('recLevel'); if (el) el.style.width = Math.min(100, Math.round(rms*180)) + '%';
+    }, 100);
+  } catch (e) {}
+}
+function recStopLevel() { if (rec.levelTimer) { clearInterval(rec.levelTimer); rec.levelTimer = null; } if (rec.audioCtx) { try { rec.audioCtx.close(); } catch (e) {} rec.audioCtx = null; } rec.analyser = null; const el = $('recLevel'); if (el) el.style.width = '0%'; }
+function renderRecTl() {
+  const box = $('recTl'); if (!box) return;
+  const segs = rec.timeline.slice(); if (rec.curSeg) segs.push(Object.assign({}, rec.curSeg, { endMs: recAudioMs() }));
+  box.innerHTML = segs.map((s, i) => {
+    const du = (s.endMs == null ? recAudioMs() : s.endMs) - s.startMs;
+    const cur = (rec.curSeg && i === segs.length-1) ? ' current' : '';
+    return '<div class="rec-tl-item' + cur + '"><span class="nm">' + esc(s.labName) + '</span><span class="du">' + fmtClock(du) + '</span></div>';
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+function updateRecUI() {
+  const dot = $('recDot'), st = $('recState'), tm = $('recTime'), lb = $('recLab');
+  if (dot) dot.className = 'rec-dot' + (rec.active ? (rec.paused ? ' paused' : ' live') : '');
+  if (st) st.textContent = rec.active ? (rec.paused ? '已暂停' : '录音中') : (rec.blob ? '已停止' : '未开始');
+  if (tm) tm.textContent = fmtClock(rec.active ? recAudioMs() : rec.finalMs);
+  if (lb) { const info = labInfoFromId(state.activeLabId); lb.textContent = rec.active ? (info.labName + (info.teamName ? '（' + info.teamName + '）' : '')) : '—'; }
+  const bs = $('recStart'), bp = $('recPause'), bstop = $('recStop'), ea = $('recExpAudio'), ej = $('recExpJson');
+  if (bs) bs.disabled = rec.active;
+  if (bp) { bp.disabled = !rec.active; bp.textContent = rec.paused ? '继续' : '暂停'; }
+  if (bstop) bstop.disabled = !rec.active;
+  if (ea) ea.disabled = !rec.blob;
+  if (ej) ej.disabled = !rec.blob && rec.timeline.length === 0;
+  const btn = $('btnRec'); if (btn) btn.classList.toggle('rec-live', rec.active);
+  if (rec.active) renderRecTl();
+}
+function recDownload(blob, name) { const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; a.style.display = 'none'; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000); }
+function recExportAudio() { if (!rec.blob) { flashToast('请先停止录音'); return; } recDownload(rec.blob, '会议录音_' + rec.stamp + '.webm'); }
+function recExportJson() {
+  const data = {
+    version: '1.8',
+    recording: { startedAt: rec.startedAtISO, durationMs: rec.finalMs || recAudioMs(), mimeType: rec.mime || 'audio/webm', audioFile: '会议录音_' + rec.stamp + '.webm' },
+    timeline: rec.timeline,
+    teams: CONFIG.teams.map(t => ({ name: t.name, labs: t.labs.map(l => ({ name: l.name, bu: l.bu, cards: l.cards.map(c => ({ title: c.title, owner: c.owner, cats: catsOf(c), tech: c.tech || [], bu: buOf(c, l) })) })) }))
+  };
+  recDownload(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), '会议纪要_' + rec.stamp + '.json');
+}
+window.addEventListener('beforeunload', e => { if (rec.active) { e.preventDefault(); e.returnValue = ''; } });
+
 /* ---------- 启动 ---------- */
 (function init() {
   const d = new Date();
@@ -1692,6 +1854,18 @@ if (typeof ResizeObserver !== "undefined" && document.querySelector(".topbar")) 
   $("helpOverlay").onclick = e => { if (e.target === $("helpOverlay")) toggleHelp(false); };
   $("btnResetContent").onclick = () => { if (confirm("恢复默认内容？当前所有编辑将被清除。")) resetContent(); };
   $("backTop").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // V1.8 录音控件
+  $("btnRec").onclick = () => { const p = $("recPanel"); if (p.hidden) { p.hidden = false; $("recMini").hidden = true; updateRecUI(); } else { p.hidden = true; } };
+  $("recClose").onclick = () => { $("recPanel").hidden = true; };
+  $("recMin").onclick = () => { $("recPanel").hidden = true; $("recMini").hidden = false; };
+  $("recMini").onclick = () => { $("recMini").hidden = true; $("recPanel").hidden = false; updateRecUI(); };
+  $("recStart").onclick = recStart;
+  $("recPause").onclick = () => { rec.paused ? recResume() : recPause(); };
+  $("recStop").onclick = recStop;
+  $("recExpAudio").onclick = recExportAudio;
+  $("recExpJson").onclick = recExportJson;
+  updateRecUI();
 
   document.addEventListener("click", e => {
     const wrap = e.target && e.target.closest ? e.target.closest(".theme-wrap") : null;
