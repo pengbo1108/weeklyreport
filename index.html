@@ -347,6 +347,7 @@
     position: fixed; right: 16px; top: 12px; z-index: 100;
     width: 216px; border-radius: 16px; overflow: hidden;
     cursor: move; user-select: none; touch-action: none;
+    display: flex; flex-direction: column; max-height: calc(var(--header-h) - 16px);
     background: linear-gradient(155deg, rgba(59,74,126,.58) 0%, rgba(38,48,92,.64) 100%); color: #eef2f8;
     backdrop-filter: blur(16px) saturate(1.25); -webkit-backdrop-filter: blur(16px) saturate(1.25);
     box-shadow: 0 10px 30px rgba(20,28,60,.28);
@@ -362,7 +363,7 @@
     50%      { box-shadow: 0 0 0 7px rgba(220,38,38,.25), 0 12px 40px rgba(10,18,40,.45); }
   }
   @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
-  #clock .c-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px 4px; font-size: 12px; color: #9fb0cc; }
+  #clock .c-head { display: flex; flex: none; align-items: center; gap: 8px; padding: 6px 12px 2px; font-size: 12px; color: #9fb0cc; }
   #clock .c-head .c-lab { font-weight: 700; color: #e8eefb; font-size: 13px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #clock .c-toggle { background: none; border: none; color: #9fb0cc; cursor: pointer; font-size: 14px; padding: 2px 4px; }
   #clock .c-toggle:hover { color: #fff; }
@@ -371,17 +372,18 @@
   #clock.over .c-time { color: #f87171; animation: blink 1s infinite; }
   #clock.idle .c-time { color: #64748b; }
   #clock.paused .c-time { color: #94a3b8; }
-  #clock .c-sub { text-align: center; font-size: 11px; color: #9fb0cc; padding: 2px 12px 8px; }
+  #clock .c-extra { flex: none; }
+  #clock .c-sub { text-align: center; font-size: 11px; color: #9fb0cc; padding: 2px 12px 4px; }
   #clock .c-bar { height: 5px; background: rgba(255,255,255,.10); margin: 0 12px; border-radius: 99px; overflow: hidden; }
   #clock .c-bar i { display: block; height: 100%; width: 100%; background: #4ade80; border-radius: 99px; transition: width .25s linear; }
   #clock.warn .c-bar i { background: #fbbf24; }
   #clock.over .c-bar i { background: #f87171; }
   #clock.paused .c-bar i { background: #94a3b8; }
-  #clock .c-btns { display: flex; gap: 8px; padding: 10px 12px 12px; }
+  #clock .c-btns { display: flex; flex: none; gap: 8px; padding: 6px 12px 8px; }
   #clock .c-btns button {
     flex: 1; border: 1px solid rgba(255,255,255,.16); border-radius: 9px;
     background: rgba(255,255,255,.06); color: #e8eefb;
-    font-size: 12px; font-weight: 600; padding: 7px 0; cursor: pointer; transition: background .15s;
+    font-size: 12px; font-weight: 600; padding: 5px 0; cursor: pointer; transition: background .15s;
   }
   #clock .c-btns button:hover { background: rgba(255,255,255,.16); }
   #clock .c-btns button:disabled { opacity: .35; cursor: not-allowed; }
@@ -459,18 +461,17 @@
   .card.nav-flash { box-shadow: 0 0 0 3px var(--brand-soft), var(--shadow-hover); }
 
   /* ---------- V1.5：时钟环形进度 ---------- */
-  #clock .c-ring { position: relative; width: 128px; height: 128px; margin: 2px auto 0; }
-  #clock .c-ring svg { width: 128px; height: 128px; transform: rotate(-90deg); display: block; }
+  #clock .c-ring { position: relative; flex: 1 1 auto; min-height: 50px; width: 118px; height: 96px; margin: 0 auto; }
+  #clock .c-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
   #clock .ring-bg { fill: none; stroke: rgba(255,255,255,.10); stroke-width: 8; }
   #clock .ring-fg { fill: none; stroke: #4ade80; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .25s linear, stroke .2s; }
   #clock.warn .ring-fg { stroke: #fbbf24; }
   #clock.over .ring-fg { stroke: #f87171; }
   #clock.paused .ring-fg { stroke: #94a3b8; }
   #clock.idle .ring-fg { stroke: #475569; }
-  #clock .c-ring .c-time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; padding: 0; letter-spacing: 1px; }
-  html[data-theme="project"] #clock .c-ring { width: 168px; height: 168px; }
-  html[data-theme="project"] #clock .c-ring svg { width: 168px; height: 168px; }
-  html[data-theme="project"] #clock .c-ring .c-time { font-size: 42px; }
+  #clock .c-ring .c-time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; padding: 0; letter-spacing: 1px; }
+  html[data-theme="project"] #clock .c-ring { width: 150px; }
+  html[data-theme="project"] #clock .c-ring .c-time { font-size: 30px; }
 
   /* ---------- 卡片三段纯文本 + 原文折叠 + Lab汇总 ---------- */
   .card-section { margin-top: 10px; }
