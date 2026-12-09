@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公司周会汇报</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --panel: #ffffff;
+    --panel-2: #f7f9fd;
+    --ink: #1c2333;
+    --ink-2: #5a6478;
+    --body: #333c50;
+    --line: #e3e8f0;
+    --brand: #2f54eb;
+    --brand-soft: #eef2ff;
+    --topbar-bg: rgba(255,255,255,.92);
+    --ok: #16a34a;
+    --warn: #d97706;
+    --over: #dc2626;
+    --header-h: 118px;
+    --labhead-h: 52px;
+    --clock-reserve: 210px;
+    /* 设计语言令牌 */
+    --font: -apple-system, "SF Pro Text", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --radius-pill: 999px;
+    --chip-radius: 8px;
+    --tab-radius: 12px;
+    --border-w: 1px;
+    --card-pad: 18px 22px;
+    --gap: 18px;
+    --head-weight: 700;
+    --letter: .2px;
+    --shadow: 0 1px 2px rgba(20,30,60,.04), 0 10px 30px rgba(20,30,60,.07);
+    --shadow-hover: 0 4px 12px rgba(20,30,60,.08), 0 18px 44px rgba(20,30,60,.12);
+    --topbar-blur: 14px;
+  }
+  /* ---------- 主题（不同设计语言，中性命名） ---------- */
+  /* 活力：饱满大圆角、粗体、无边框靠阴影 */
+  html[data-theme="vivid"] {
+    --font: "Samsung One", "Segoe UI", "PingFang SC", system-ui, sans-serif;
+    --bg:#f4f6fc; --panel:#ffffff; --panel-2:#eef2fb;
+    --ink:#16181d; --ink-2:#5b6472; --body:#2b2f38;
+    --line:#e2e7f2; --brand:#1428a0; --brand-soft:#e7ebfa;
+    --topbar-bg:rgba(255,255,255,.94);
+    --radius:26px; --radius-sm:18px; --chip-radius:999px; --tab-radius:18px;
+    --border-w:0px; --card-pad:22px 26px; --gap:20px;
+    --head-weight:800; --letter:0;
+    --shadow:0 2px 6px rgba(20,30,80,.05), 0 14px 30px rgba(20,30,80,.09);
+    --shadow-hover:0 6px 16px rgba(20,30,80,.10), 0 22px 48px rgba(20,30,80,.14);
+    --topbar-blur:16px;
+  }
+  /* 质感：层叠 elevation 阴影、 tonal 表面 */
+  html[data-theme="material"] {
+    --font: "Roboto", "Segoe UI", "PingFang SC", system-ui, sans-serif;
+    --bg:#fef7ff; --panel:#ffffff; --panel-2:#f6edfa;
+    --ink:#1d1b20; --ink-2:#49454f; --body:#322f35;
+    --line:#cac4d0; --brand:#6750a4; --brand-soft:#eaddff;
+    --topbar-bg:rgba(254,247,255,.92);
+    --radius:16px; --radius-sm:12px; --chip-radius:8px; --tab-radius:12px;
+    --border-w:0px; --card-pad:18px 22px; --gap:16px;
+    --head-weight:700; --letter:.1px;
+    --shadow:0 1px 3px rgba(0,0,0,.12), 0 4px 10px rgba(0,0,0,.10);
+    --shadow-hover:0 6px 16px rgba(0,0,0,.16), 0 12px 28px rgba(0,0,0,.14);
+    --topbar-blur:8px;
+  }
+  /* 方正：利落小圆角、清晰边框、亚克力顶栏 */
+  html[data-theme="fluent"] {
+    --font: "Segoe UI Variable", "Segoe UI", "PingFang SC", system-ui, sans-serif;
+    --bg:#f5f5f5; --panel:#ffffff; --panel-2:#fafafa;
+    --ink:#242424; --ink-2:#616161; --body:#424242;
+    --line:#e0e0e0; --brand:#0f6cbd; --brand-soft:#ebf3fc;
+    --topbar-bg:rgba(255,255,255,.85);
+    --radius:8px; --radius-sm:6px; --chip-radius:4px; --tab-radius:6px;
+    --border-w:1px; --card-pad:16px 20px; --gap:14px;
+    --head-weight:600; --letter:0;
+    --shadow:0 1px 2px rgba(0,0,0,.06);
+    --shadow-hover:0 4px 12px rgba(0,0,0,.10);
+    --topbar-blur:20px;
+  }
+  /* 深邃：暗色高对比 */
+  html[data-theme="dark"] {
+    --font: -apple-system, "Segoe UI", "PingFang SC", system-ui, sans-serif;
+    --bg:#0f1420; --panel:#1a2130; --panel-2:#212a3c;
+    --ink:#e8edf7; --ink-2:#9aa6bd; --body:#c3ccdd;
+    --line:#2a3346; --brand:#5b7cfa; --brand-soft:#1e2a4a;
+    --topbar-bg:rgba(15,20,32,.9);
+    --radius:14px; --radius-sm:10px; --chip-radius:7px; --tab-radius:10px;
+    --border-w:1px; --card-pad:18px 22px; --gap:16px;
+    --head-weight:700; --letter:.2px;
+    --shadow:0 1px 3px rgba(0,0,0,.5), 0 10px 30px rgba(0,0,0,.4);
+    --shadow-hover:0 4px 12px rgba(0,0,0,.5), 0 18px 44px rgba(0,0,0,.5);
+    --topbar-blur:14px;
+  }
+  /* 投影：大字体、高对比，便于投影观看 */
+  html[data-theme="project"] {
+    --font: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f2f4f8;
+    --ink:#000000; --ink-2:#2a2a2a; --body:#111111;
+    --line:#b9c0cc; --brand:#0033cc; --brand-soft:#e6ecff;
+    --topbar-bg:rgba(255,255,255,.97);
+    --radius:14px; --radius-sm:10px; --chip-radius:8px; --tab-radius:10px;
+    --border-w:2px; --card-pad:26px 30px; --gap:24px;
+    --head-weight:800; --letter:.3px;
+    --shadow:0 2px 6px rgba(0,0,0,.12);
+    --shadow-hover:0 6px 18px rgba(0,0,0,.18);
+    --topbar-blur:6px;
+    --clock-reserve:300px;
+  }
+  html[data-theme="project"] body { font-size:18px; }
+  html[data-theme="project"] .title-row h1 { font-size:30px; }
+  html[data-theme="project"] .title-row .date { font-size:17px; }
+  html[data-theme="project"] .tool-btn { font-size:17px; padding:9px 16px; }
+  html[data-theme="project"] .tab { font-size:20px; padding:12px 26px; }
+  html[data-theme="project"] .lab-chip { font-size:17px; padding:8px 16px; }
+  html[data-theme="project"] .labnav .hint { font-size:15px; }
+  html[data-theme="project"] .lab-head { padding:18px 22px; }
+  html[data-theme="project"] .lab-head h2 { font-size:27px; }
+  html[data-theme="project"] .lab-head .meta { font-size:17px; }
+  html[data-theme="project"] .lab-head .budget,
+  html[data-theme="project"] .lab-head .used { font-size:17px; padding:6px 16px; }
+  html[data-theme="project"] .cat-head { padding:12px 18px; }
+  html[data-theme="project"] .cat-pill { font-size:17px; padding:5px 16px; }
+  html[data-theme="project"] .cat-head .cat-count { font-size:16px; }
+  html[data-theme="project"] .cat-head .cat-tip { font-size:14px; }
+  html[data-theme="project"] .bu-chip { font-size:16px; padding:4px 12px; }
+  html[data-theme="project"] .tech-chips i { font-size:15px; padding:4px 12px; }
+  html[data-theme="project"] .card h3 { font-size:24px; }
+  html[data-theme="project"] .card .owner { font-size:16px; }
+  html[data-theme="project"] .card p.body { font-size:20px; line-height:1.85; }
+  html[data-theme="project"] .card ul.points li { font-size:19px; }
+  html[data-theme="project"] .card .metric .v { font-size:26px; }
+  html[data-theme="project"] .card .metric .k { font-size:15px; }
+  html[data-theme="project"] .card-edit { width:40px; height:40px; font-size:22px; }
+  html[data-theme="project"] #clock { width:280px; }
+  html[data-theme="project"] #clock.collapsed { width:250px; }
+  html[data-theme="project"] #clock .c-head { font-size:15px; }
+  html[data-theme="project"] #clock .c-head .c-lab { font-size:18px; }
+  html[data-theme="project"] #clock .c-time { font-size:54px; }
+  html[data-theme="project"] #clock .c-sub { font-size:15px; }
+  html[data-theme="project"] #clock .c-btns button { font-size:16px; padding:11px 0; }
+  html[data-theme="project"] footer.pagefoot { font-size:15px; }
+  /* 事业部标签 + 主题菜单描述 */
+  .bu-chip {
+    font-size:11px; font-weight:700; letter-spacing:.5px;
+    padding:2px 9px; border-radius: var(--chip-radius);
+    border:1px solid var(--brand); color:var(--brand); background:var(--brand-soft);
+  }
+  .theme-opt .theme-name { display:flex; flex-direction:column; gap:1px; }
+  .theme-opt .theme-desc { font-size:11px; color:var(--ink-2); font-weight:400; }
+  .theme-opt.active .theme-desc { color:var(--brand); opacity:.8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--bg); color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- 顶部 ---------- */
+  header.topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--topbar-bg); backdrop-filter: blur(var(--topbar-blur));
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner { max-width: 1280px; margin: 0 auto; padding: 14px 24px 0; }
+  .title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .title-row h1 { font-size: 20px; font-weight: var(--head-weight); letter-spacing: var(--letter); }
+  .title-row .date { font-size: 13px; color: var(--ink-2); }
+  .toolbar { display: flex; align-items: center; gap: 8px; margin-left: 8px; }
+  .tool-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    padding: 6px 12px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    transition: all .15s;
+  }
+  .tool-btn:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+  .theme-wrap { position: relative; }
+  .theme-menu {
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: 60;
+    min-width: 190px; padding: 6px; border-radius: var(--radius-sm);
+    background: var(--panel); border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(20,30,60,.18);
+  }
+  .theme-menu[hidden] { display: none; }
+  .theme-opt {
+    display: flex; align-items: center; gap: 9px; width: 100%;
+    padding: 7px 9px; border: none; border-radius: var(--radius-sm); cursor: pointer;
+    background: transparent; color: var(--ink); font-size: 13px; text-align: left;
+  }
+  .theme-opt:hover { background: var(--brand-soft); }
+  .theme-opt.active { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+  .theme-sw { display: inline-flex; gap: 3px; flex: none; }
+  .theme-sw i { width: 13px; height: 13px; border-radius: 4px; border: 1px solid rgba(0,0,0,.12); }
+  .tabs { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .tab {
+    border: none; cursor: pointer; font-size: 14px; font-weight: 600;
+    padding: 9px 18px; border-radius: var(--tab-radius) var(--tab-radius) 0 0;
+    background: transparent; color: var(--ink-2);
+    border-bottom: 3px solid transparent; transition: all .15s;
+  }
+  .tab:hover { color: var(--brand); background: var(--brand-soft); }
+  .tab.active { color: var(--brand); border-bottom-color: var(--brand); background: var(--brand-soft); }
+  .labnav {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    padding: 9px 0 11px; border-top: 1px dashed var(--line);
+  }
+  .labnav .hint { font-size: 12px; color: var(--ink-2); margin-right: 2px; }
+  .lab-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; padding: 5px 12px; border-radius: var(--radius-pill);
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    cursor: pointer; transition: all .15s;
+  }
+  .lab-chip:hover { border-color: var(--brand); color: var(--brand); }
+  .lab-chip.current { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #c3cad8; flex: none; }
+  .dot.running { background: var(--ok); }
+  .dot.warn { background: var(--warn); }
+  .dot.over { background: var(--over); animation: blink 1s infinite; }
+  .dot.paused { background: #94a3b8; }
+  .dot.used { background: var(--brand); }
+
+  /* ---------- 主体 ---------- */
+  main { max-width: 1280px; margin: 0 auto; padding: 28px 24px 140px; }
+  section.lab { scroll-margin-top: calc(var(--header-h) + 10px); margin-bottom: 56px; }
+  .lab-head {
+    position: sticky; top: var(--header-h); z-index: 10;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 14px 18px; margin-bottom: 18px;
+    background: linear-gradient(90deg, var(--brand-soft), var(--panel) 70%);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 14px rgba(20,30,60,.05);
+  }
+  .lab-head h2 { font-size: 18px; font-weight: var(--head-weight); letter-spacing: var(--letter); }
+  .lab-head .meta { font-size: 13px; color: var(--ink-2); }
+  .lab-head .budget {
+    font-size: 12px; font-weight: 600; color: var(--ink-2);
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 4px 12px;
+  }
+  .lab-head .used {
+    font-size: 13px; font-variant-numeric: tabular-nums;
+    color: var(--ink-2); background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius-pill); padding: 4px 12px;
+  }
+  .lab-head .used.warn { color: var(--warn); border-color: #fde3b3; background: #fffbeb; font-weight: 700; }
+  .lab-head .used.over { color: #fff; border-color: var(--over); background: var(--over); font-weight: 700; animation: blink 1s infinite; }
+  .lab-head .used.paused { color: var(--ink-2); background: var(--panel-2); font-weight: 600; }
+
+  /* ---------- 分类标签行（吸顶冻结，类似 Lab 行） ---------- */
+  .cat-result   { --cat:#16a34a; --cat-ink:#ffffff; }
+  .cat-progress { --cat:#2563eb; --cat-ink:#ffffff; }
+  .cat-risk     { --cat:#eab308; --cat-ink:#422006; }
+  .cat-group { margin-bottom: 22px; }
+  .cat-head {
+    position: sticky; top: calc(var(--header-h) + var(--labhead-h)); z-index: 9;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 14px; margin-bottom: 14px;
+    background: var(--panel);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--cat) 16%, var(--panel)), var(--panel) 65%);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 3px 10px rgba(20,30,60,.05);
+  }
+  .cat-head .cat-count { font-size: 12px; color: var(--ink-2); }
+  .cat-head .cat-tip { margin-left: auto; font-size: 11px; color: var(--ink-2); opacity: .8; }
+  .cat-pill {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    padding: 3px 12px; border-radius: var(--radius-pill);
+    background: var(--cat); color: var(--cat-ink);
+  }
+  /* 类型栏标签：对应颜色纯文字（非胶囊） */
+  .cat-name { font-size: 15px; font-weight: 800; letter-spacing: 1px; color: var(--cat); }
+  .cat-risk .cat-name { color: #a16207; }
+  html[data-theme="project"] .cat-name { font-size: 20px; }
+
+  /* ---------- 卡片（单列，自上而下） ---------- */
+  .masonry { display: flex; flex-direction: column; gap: var(--gap); }
+  .card {
+    width: 100%;
+    background: var(--panel); border: var(--border-w) solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: var(--card-pad);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tech-chips { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+  .tech-chips i {
+    font-style: normal; font-size: 11px; padding: 2px 8px; border-radius: var(--chip-radius);
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--ink-2);
+  }
+  .card-edit {
+    margin-left: auto; flex: none; width: 28px; height: 28px;
+    border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink-2);
+    cursor: pointer; font-size: 14px; line-height: 1; transition: all .15s;
+  }
+  .card-edit:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+  .card h3 { font-size: 15.5px; font-weight: var(--head-weight); letter-spacing: var(--letter); line-height: 1.45; margin-bottom: 6px; }
+  .card .owner { font-size: 12px; color: var(--ink-2); margin-bottom: 10px; }
+  .card .owner::before { content: "👤 "; }
+  .card p.body { font-size: 13.5px; line-height: 1.75; color: var(--body); }
+  .card ul.points { margin: 10px 0 0 2px; list-style: none; }
+  .card ul.points li {
+    font-size: 13px; line-height: 1.65; color: var(--body);
+    padding-left: 16px; position: relative; margin-bottom: 5px;
+  }
+  .card ul.points li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 2px; background: var(--brand); opacity: .55; }
+  .card .metrics { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .card .metric {
+    flex: 1; min-width: 86px; background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: var(--radius-sm); padding: 8px 10px; text-align: center;
+  }
+  .card .metric .v { font-size: 17px; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .card .metric .k { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+
+  /* ---------- 卡片编辑表单 ---------- */
+  .card.editing { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .edit-form { display: flex; flex-direction: column; gap: 10px; }
+  .edit-form label { font-size: 12px; font-weight: 600; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+  .edit-form input, .edit-form select, .edit-form textarea {
+    font: inherit; font-size: 13px; font-weight: 400; padding: 7px 9px;
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--panel); color: var(--ink); width: 100%;
+  }
+  .edit-form input:focus, .edit-form select:focus, .edit-form textarea:focus {
+    outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft);
+  }
+  .edit-form textarea { resize: vertical; min-height: 58px; line-height: 1.6; }
+  .edit-row { display: flex; gap: 10px; }
+  .edit-row > label { flex: 1; }
+  .edit-btns { display: flex; gap: 8px; justify-content: flex-end; }
+  .edit-btns button { padding: 7px 18px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); }
+  .edit-save { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .edit-save:hover { filter: brightness(1.08); }
+  .edit-cancel { background: var(--panel); color: var(--ink); }
+  .edit-cancel:hover { background: var(--panel-2); }
+
+  footer.pagefoot { text-align: center; color: var(--ink-2); font-size: 12px; padding: 10px 0 30px; }
+
+  /* ---------- 悬浮时钟（右上角） ---------- */
+  #clock {
+    position: fixed; right: 16px; top: 12px; z-index: 100;
+    width: 216px; border-radius: 16px; overflow: hidden;
+    cursor: move; user-select: none; touch-action: none;
+    background: linear-gradient(155deg, rgba(59,74,126,.58) 0%, rgba(38,48,92,.64) 100%); color: #eef2f8;
+    backdrop-filter: blur(16px) saturate(1.25); -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    box-shadow: 0 10px 30px rgba(20,28,60,.28);
+    border: 1px solid rgba(255,255,255,.22);
+    transition: box-shadow .2s;
+  }
+  #clock button { cursor: pointer; }
+  #clock.dragging { transition: none; box-shadow: 0 16px 44px rgba(20,28,60,.5); }
+  #clock.warn { box-shadow: 0 0 0 3px rgba(217,119,6,.55), 0 12px 40px rgba(10,18,40,.45); }
+  #clock.over { box-shadow: 0 0 0 3px rgba(220,38,38,.75), 0 12px 40px rgba(10,18,40,.45); animation: clockflash 1s infinite; }
+  @keyframes clockflash {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(220,38,38,.85), 0 12px 40px rgba(10,18,40,.45); }
+    50%      { box-shadow: 0 0 0 7px rgba(220,38,38,.25), 0 12px 40px rgba(10,18,40,.45); }
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+  #clock .c-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px 4px; font-size: 12px; color: #9fb0cc; }
+  #clock .c-head .c-lab { font-weight: 700; color: #e8eefb; font-size: 13px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #clock .c-toggle { background: none; border: none; color: #9fb0cc; cursor: pointer; font-size: 14px; padding: 2px 4px; }
+  #clock .c-toggle:hover { color: #fff; }
+  #clock .c-time { font-size: 36px; font-weight: 800; text-align: center; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: 2px; padding: 0 0 2px; color: #4ade80; }
+  #clock.warn .c-time { color: #fbbf24; }
+  #clock.over .c-time { color: #f87171; animation: blink 1s infinite; }
+  #clock.idle .c-time { color: #64748b; }
+  #clock.paused .c-time { color: #94a3b8; }
+  #clock .c-sub { text-align: center; font-size: 11px; color: #9fb0cc; padding: 2px 12px 8px; }
+  #clock .c-bar { height: 5px; background: rgba(255,255,255,.10); margin: 0 12px; border-radius: 99px; overflow: hidden; }
+  #clock .c-bar i { display: block; height: 100%; width: 100%; background: #4ade80; border-radius: 99px; transition: width .25s linear; }
+  #clock.warn .c-bar i { background: #fbbf24; }
+  #clock.over .c-bar i { background: #f87171; }
+  #clock.paused .c-bar i { background: #94a3b8; }
+  #clock .c-btns { display: flex; gap: 8px; padding: 10px 12px 12px; }
+  #clock .c-btns button {
+    flex: 1; border: 1px solid rgba(255,255,255,.16); border-radius: 9px;
+    background: rgba(255,255,255,.06); color: #e8eefb;
+    font-size: 12px; font-weight: 600; padding: 7px 0; cursor: pointer; transition: background .15s;
+  }
+  #clock .c-btns button:hover { background: rgba(255,255,255,.16); }
+  #clock .c-btns button:disabled { opacity: .35; cursor: not-allowed; }
+  #clock.collapsed .c-extra { display: none; }
+  #clock.collapsed { width: 188px; }
+
+  /* 桌面端为右上角时钟预留空间 */
+  @media (min-width: 900px) {
+    .topbar-inner { padding-right: calc(24px + var(--clock-reserve)); }
+    .banner-inner { padding-right: calc(24px + var(--clock-reserve)); }
+    .lab-head { padding-right: calc(18px + var(--clock-reserve)); }
+  }
+  @media (max-width: 640px) {
+    #clock { right: 10px; top: 10px; width: 168px; }
+    #clock .c-time { font-size: 28px; }
+    #clock.collapsed { width: 150px; }
+    .topbar-inner { padding: 12px 14px 0; }
+    main { padding: 20px 14px 140px; }
+  }
+
+  /* ---------- 页面头图横幅（标题背景图） ---------- */
+  .topbar-banner { position: relative; background-color: #1428a0; background-size: cover; background-position: center 35%; background-repeat: no-repeat; }
+  .banner-inner { max-width: 1280px; margin: 0 auto; padding: 26px 24px; }
+  .topbar-banner h1 { color: #fff; font-size: 26px; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+  .topbar-banner .date { color: rgba(255,255,255,.88); text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+  .topbar-banner .toolbar { margin-left: auto; }
+  .topbar-banner .tool-btn { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.38); color: #fff; backdrop-filter: blur(4px); }
+  .topbar-banner .tool-btn:hover { background: rgba(255,255,255,.3); border-color: #fff; color: #fff; }
+  .hero-attr { position: absolute; left: 14px; bottom: 5px; font-size: 10px; color: rgba(255,255,255,.72); text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+
+  /* ---------- V1.5：滚动进度条 ---------- */
+  .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120; background: transparent; pointer-events: none; }
+  .scroll-progress i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .1s linear; }
+
+  /* ---------- V1.5：会议总览 ---------- */
+  .overview { border-bottom: 1px solid var(--line); background: var(--panel); }
+  .overview[hidden] { display: none; }
+  .ov-inner { max-width: 1280px; margin: 0 auto; padding: 16px 24px; }
+  .ov-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ov-stat { flex: 1; min-width: 130px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 14px; }
+  .ov-stat .v { font-size: 22px; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .ov-stat .v.over { color: var(--over); }
+  .ov-stat .k { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .ov-teams { display: flex; flex-direction: column; gap: 8px; }
+  .ov-team { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .ov-team .nm { width: 56px; font-weight: 700; flex: none; }
+  .ov-team .bar { flex: 1; height: 8px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+  .ov-team .bar i { display: block; height: 100%; background: var(--brand); border-radius: 99px; transition: width .3s; }
+  .ov-team .bar i.over { background: var(--over); }
+  .ov-team .fig { width: 150px; flex: none; text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .ov-actions { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .ov-hint { font-size: 12px; color: var(--ink-2); }
+
+  /* ---------- V1.5：快捷键帮助 ---------- */
+  .help-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,30,.5); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
+  .help-overlay[hidden] { display: none; }
+  .help-panel { width: min(440px, 92vw); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0,0,0,.3); padding: 20px 22px; }
+  .help-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .help-head h2 { font-size: 18px; font-weight: var(--head-weight); }
+  .help-close { background: none; border: none; color: var(--ink-2); cursor: pointer; font-size: 16px; }
+  .help-close:hover { color: var(--over); }
+  .help-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .help-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--body); }
+  .help-list .hk { flex: none; }
+  kbd { font-family: inherit; font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); border-bottom-width: 2px; background: var(--panel-2); color: var(--ink); }
+
+  /* ---------- V1.5：回到顶部 ---------- */
+  .back-top { position: fixed; left: 18px; bottom: 18px; z-index: 90; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 18px; cursor: pointer; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s, transform .15s; }
+  .back-top.show { opacity: 1; pointer-events: auto; }
+  .back-top:hover { transform: translateY(-2px); color: var(--brand); border-color: var(--brand); }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(10px); z-index: 220; background: #101828; color: #eef2f8; font-size: 13px; padding: 9px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.3); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ---------- V1.5：卡片分类色边 + 翻卡高亮 ---------- */
+  .card { border-left: 4px solid var(--cat, var(--line)); border-left-color: color-mix(in srgb, var(--cat, var(--line)) 65%, var(--panel)); }
+  .card.nav-flash { box-shadow: 0 0 0 3px var(--brand-soft), var(--shadow-hover); }
+
+  /* ---------- V1.5：时钟环形进度 ---------- */
+  #clock .c-ring { position: relative; width: 128px; height: 128px; margin: 2px auto 0; }
+  #clock .c-ring svg { width: 128px; height: 128px; transform: rotate(-90deg); display: block; }
+  #clock .ring-bg { fill: none; stroke: rgba(255,255,255,.10); stroke-width: 8; }
+  #clock .ring-fg { fill: none; stroke: #4ade80; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .25s linear, stroke .2s; }
+  #clock.warn .ring-fg { stroke: #fbbf24; }
+  #clock.over .ring-fg { stroke: #f87171; }
+  #clock.paused .ring-fg { stroke: #94a3b8; }
+  #clock.idle .ring-fg { stroke: #475569; }
+  #clock .c-ring .c-time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; padding: 0; letter-spacing: 1px; }
+  html[data-theme="project"] #clock .c-ring { width: 168px; height: 168px; }
+  html[data-theme="project"] #clock .c-ring svg { width: 168px; height: 168px; }
+  html[data-theme="project"] #clock .c-ring .c-time { font-size: 42px; }
+
+  /* ---------- 卡片三段纯文本 + 原文折叠 + Lab汇总 ---------- */
+  .card-section { margin-top: 10px; }
+  .card-section .sec-label { font-size: 12px; font-weight: 700; color: var(--ink-2); letter-spacing: .5px; }
+  .card-section p { font-size: 13.5px; line-height: 1.75; color: var(--body); margin-top: 3px; }
+  .card-source { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  .src-toggle { display: flex; align-items: center; width: 100%; background: none; border: none; cursor: pointer; color: var(--ink-2); font-size: 12px; font-weight: 600; padding: 2px 0; }
+  .src-toggle:hover { color: var(--brand); }
+  .src-toggle .tri { margin-left: auto; font-size: 10px; transition: transform .2s; }
+  .card-source.open .tri { transform: rotate(90deg); }
+  .src-body { font-size: 12.5px; line-height: 1.7; color: var(--body); margin-top: 6px; }
+  .src-body[hidden] { display: none; }
+  .lab-summary { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+  .lab-summary .sm { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: var(--radius-pill); background: var(--cat); color: var(--cat-ink); }
+  .lab-time { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+  .edit-cats { display: flex; flex-direction: column; gap: 6px; }
+  .edit-cats .ec-label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .ck-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ck { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 5px; font-size: 13px !important; font-weight: 600 !important; color: var(--ink) !important; padding: 5px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
+  .ck input { width: auto !important; }
+  .ck.cat-result { border-color: #16a34a; }
+  .ck.cat-progress { border-color: #2563eb; }
+  .ck.cat-risk { border-color: #eab308; }
+  .card { transition: transform .15s, box-shadow .15s, opacity .2s linear; }
+  html[data-theme="project"] .card-section p { font-size: 19px; }
+  html[data-theme="project"] .card-section .sec-label { font-size: 16px; }
+  html[data-theme="project"] .src-body { font-size: 16px; }
+  html[data-theme="project"] .src-toggle { font-size: 15px; }
+  html[data-theme="project"] .lab-summary .sm { font-size: 15px; padding: 4px 12px; }
+
+  /* ---------- V1.5：无障碍 ---------- */
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-banner" id="hero">
+    <div class="banner-inner">
+      <div class="title-row">
+        <h1>公司周会汇报</h1>
+        <span class="date" id="today"></span>
+        <div class="toolbar">
+          <button class="tool-btn" id="btnOverview" title="会议总览">📊 总览</button>
+          <div class="theme-wrap">
+            <button class="tool-btn" id="btnTheme" title="切换主题">🎨 主题</button>
+            <div class="theme-menu" id="themeMenu" hidden></div>
+          </div>
+          <div class="theme-wrap">
+            <button class="tool-btn" id="btnExport" title="导出 Markdown">⬇ 导出</button>
+            <div class="theme-menu" id="exportMenu" hidden></div>
+          </div>
+          <button class="tool-btn" id="btnHelp" title="快捷键帮助（?）">⌨ 快捷键</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-attr">背景图：Samsung Town · Wikimedia Commons（CC BY-SA）</div>
+  </div>
+  <div class="topbar-inner">
+    <nav class="tabs" id="tabs"></nav>
+    <div class="labnav" id="labnav"></div>
+  </div>
+</header>
+
+<div id="scrollProgress" class="scroll-progress"><i id="scrollProgressBar"></i></div>
+
+<div id="overview" class="overview" hidden>
+  <div class="ov-inner">
+    <div class="ov-stats" id="ovStats"></div>
+    <div class="ov-teams" id="ovTeams"></div>
+    <div class="ov-actions">
+      <span class="ov-hint">内容自动保存在本浏览器 · 卡片可编辑</span>
+      <button class="tool-btn" id="btnResetContent">恢复默认内容</button>
+    </div>
+  </div>
+</div>
+
+<main id="main"></main>
+<footer class="pagefoot">滚动进入 Lab 区域自动开始计时 · 时限 = 卡片数 × 1 分钟（上限 10 分钟） · Page Up/Down 逐卡翻动 · T 切换 Team · L 切换 Lab · 卡片右上角 ✎ 可编辑</footer>
+
+<!-- 悬浮时钟 -->
+<div id="clock" class="idle">
+  <div class="c-head">
+    <span>⏱</span>
+    <span class="c-lab" id="cLab">未开始</span>
+    <button class="c-toggle" id="btnClockHome" title="重置到右上角">↗</button>
+    <button class="c-toggle" id="cToggle" title="收起/展开">▾</button>
+  </div>
+  <div class="c-ring">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+      <circle class="ring-fg" id="cRing" cx="60" cy="60" r="52"></circle>
+    </svg>
+    <div class="c-time" id="cTime">--:--</div>
+  </div>
+  <div class="c-extra">
+    <div class="c-sub" id="cSub">滚动到 Lab 区域自动开始计时</div>
+  </div>
+  <div class="c-btns">
+    <button id="btnPause" disabled>暂停</button>
+    <button id="btnReset" disabled>重置</button>
+  </div>
+</div>
+
+<!-- 快捷键帮助 -->
+<div id="helpOverlay" class="help-overlay" hidden>
+  <div class="help-panel">
+    <div class="help-head"><h2>键盘快捷键</h2><button class="help-close" id="helpClose" title="关闭">✕</button></div>
+    <ul class="help-list">
+      <li><span class="hk"><kbd>Page Down</kbd> / <kbd>↓</kbd></span><span>下一张卡片</span></li>
+      <li><span class="hk"><kbd>Page Up</kbd> / <kbd>↑</kbd></span><span>上一张卡片</span></li>
+      <li><span class="hk"><kbd>T</kbd></span><span>循环切换 Team</span></li>
+      <li><span class="hk"><kbd>L</kbd></span><span>循环切换 Lab</span></li>
+      <li><span class="hk"><kbd>1</kbd>–<kbd>4</kbd></span><span>跳到第 N 个 Team</span></li>
+      <li><span class="hk"><kbd>Space</kbd></span><span>暂停 / 继续当前 Lab 计时</span></li>
+      <li><span class="hk"><kbd>Home</kbd> / <kbd>End</kbd></span><span>回到顶部 / 到底部</span></li>
+      <li><span class="hk"><kbd>?</kbd></span><span>打开 / 关闭本帮助</span></li>
+      <li><span class="hk"><kbd>Esc</kbd></span><span>关闭弹层 / 取消编辑</span></li>
+    </ul>
+  </div>
+</div>
+<button id="backTop" class="back-top" title="回到顶部">↑</button>
+
+<script>
+/* ================================================================
+ * ① 数据配置区 —— 替换成真实内容只需改这里
+ *   teams: 4 个团队；labs: 每团队 2~3 个 Lab；cards: 每 Lab 4~5 张卡片
+ *   卡片字段:
+ *     title 标题 / owner 汇报人
+ *     cats  类型标签数组(可多个): result(成果·绿) | progress(进展·蓝) | risk(风险·黄)
+ *           优先级 成果>进展>风险；分组按最高优先级，卡片显示全部类型
+ *     bu    事业部(可选, 默认继承 Lab): VD/APC/MX/SR
+ *     tech  技术标签数组: 如 ["AI","Service","Platform","On-Device Model","Android"]
+ *     background 背景 / status 现状 / goal 目标 / source 原文(来源完整信息)
+ *     (兼容旧字段 cat/body/points/metrics，会自动映射为三段正文)
+ * ================================================================ */
+const CONFIG = {
+  secondsPerCard: 60,
+  maxLabSeconds: 600,
+  warnSeconds: 60,
+
+  teams: [
+    {
+      name: "SST",
+      labs: [
+        {
+          name: "Storage Lab",
+          bu: "VD",
+          cards: [
+            { title: "分布式对象存储二期上线", owner: "张伟", cat: "result", tech: ["Platform","Storage"],
+              body: "二期完成纠删码引擎替换，存储成本下降明显。本周已灰度 30% 流量，读写延迟保持稳定，计划下周全量。",
+              metrics: [ {k:"存储成本", v:"-23%"}, {k:"P99 延迟", v:"41ms"} ] },
+            { title: "冷数据归档策略评审", owner: "李娜", cat: "progress", tech: ["Platform","Storage"],
+              body: "拟将 90 天未访问对象自动转入归档层，预计释放热存储 120TB。",
+              points: ["归档策略草案已完成", "下周与合规组评审保留周期", "需要财务确认归档单价"] },
+            { title: "跨机房复制链路抖动", owner: "王强", cats: ["progress","risk"], tech: ["Platform","Network"],
+              body: "周三凌晨专线抖动导致复制延迟峰值 8 分钟，已切换备用链路。根因疑似运营商侧割接，待对方回复工单。",
+              points: ["影响：灾备 RPO 短暂超标", "已加双链路自动切换", "风险等级：中，持续跟踪"] },
+            { title: "元数据服务压测报告", owner: "赵敏", cat: "result", tech: ["Service","Storage"],
+              body: "新元数据集群在 3 倍峰值流量下稳定运行 4 小时，无请求丢失。",
+              metrics: [ {k:"峰值 QPS", v:"86k"}, {k:"错误率", v:"0.00%"}, {k:"CPU 峰值", v:"62%"} ] },
+            { title: "存储 SDK 3.0 兼容性收尾", owner: "陈杰", cat: "progress", tech: ["SDK","Service"],
+              body: "Java / Go / Python 三语言 SDK 已完成兼容性改造，剩余 C++ 版本预计周五提交，文档同步更新中。" }
+          ]
+        },
+        {
+          name: "Compute Lab",
+          bu: "SR",
+          cards: [
+            { title: "混部调度器 v2 全量发布", owner: "刘洋", cat: "result", tech: ["Platform","Scheduling"],
+              body: "在离线混部调度器 v2 本周全量，在线服务不受影响的前提下，集群整体利用率显著提升。",
+              metrics: [ {k:"集群利用率", v:"58%→71%"}, {k:"在线抖动", v:"<1%"} ] },
+            { title: "GPU 碎片整理专项", owner: "孙丽", cat: "progress", tech: ["Platform","GPU"],
+              body: "针对 GPU 碎片率偏高问题，计划引入装箱重排与抢占式迁移。",
+              points: ["现状：碎片率 17%", "目标：月底降到 8% 以内", "需与算法团队协调迁移窗口"] },
+            { title: "调度延迟毛刺定位", owner: "周涛", cat: "risk", tech: ["Platform","Scheduling"],
+              body: "高峰期偶发调度延迟 2s+ 毛刺，初步定位为配额缓存锁竞争，修复补丁已在预发验证。",
+              points: ["每日约 3~5 次毛刺", "补丁预计下周上线"] },
+            { title: "弹性伸缩策略月度复盘", owner: "吴倩", cat: "result", tech: ["Platform","Service"],
+              body: "本月弹性扩容触发 412 次，预测准确率 93.6%，缩容回收资源折合成本约 18 万元。",
+              metrics: [ {k:"扩容次数", v:"412"}, {k:"预测准确率", v:"93.6%"} ] }
+          ]
+        },
+        {
+          name: "Network Lab",
+          bu: "APC",
+          cards: [
+            { title: "新一代网关灰度进展", owner: "郑浩", cat: "progress", tech: ["Platform","Network"],
+              body: "eBPF 网关已承接 15% 入口流量，转发性能较旧网关提升 2.4 倍，连接跟踪内存下降 40%。",
+              metrics: [ {k:"转发性能", v:"×2.4"}, {k:"内存占用", v:"-40%"} ] },
+            { title: "IPv6 双栈改造排期", owner: "冯雪", cat: "progress", tech: ["Network","Platform"],
+              body: "按监管要求年底前完成核心链路双栈改造，本周完成设备清单盘点。",
+              points: ["涉及 3 个机房 214 台设备", "10 月完成测试环境验证", "12 月中旬生产割接"] },
+            { title: "DNS 解析超时告警", owner: "蒋磊", cat: "risk", tech: ["Network","Service"],
+              body: "上周日内部 DNS 出现 30 秒解析超时，已扩容递归节点并增加缓存预热，暂未复现。" },
+            { title: "东西向流量加密覆盖率", owner: "韩梅", cat: "result", tech: ["Network","Security"],
+              body: "服务间 mTLS 覆盖率本周达到 87%，剩余为遗留系统，计划四季度清零。",
+              metrics: [ {k:"mTLS 覆盖", v:"87%"}, {k:"遗留服务", v:"23 个"} ] },
+            { title: "网络可视化平台一期验收", owner: "杨帆", cat: "result", tech: ["Platform","Network"],
+              body: "链路拓扑、流量热力图、异常定位三大模块通过验收，已接入值班日常巡检流程，平均定位时间从 25 分钟缩短到 6 分钟。" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "AST",
+      labs: [
+        {
+          name: "AI Lab",
+          bu: "MX",
+          cards: [
+            { title: "推理加速：投机解码上线", owner: "林峰", cat: "result", tech: ["AI","LLM"],
+              body: "投机解码方案在主力模型上线，同等质量下吞吐提升 1.8 倍，已支撑对话产品晚高峰。",
+              metrics: [ {k:"吞吐", v:"×1.8"}, {k:"首字延迟", v:"-35%"} ] },
+            { title: "长上下文评测集建设", owner: "徐静", cat: "progress", tech: ["AI","LLM"],
+              body: "构建 128K 长上下文内部评测集，覆盖检索、推理、多跳问答三类任务。",
+              points: ["已标注 1200 条样本", "下周发布 v0.9 供各业务试用"] },
+            { title: "幻觉率回归异常", owner: "高翔", cat: "risk", tech: ["AI","LLM"],
+              body: "新版本在事实类问答上幻觉率回升 1.2pp，已定位到对齐数据配比变更，回滚配比后恢复。",
+              points: ["影响范围：事实问答场景", "已加入上线前必测项"] },
+            { title: "模型蒸馏成本报告", owner: "何雨", cats: ["result","progress"], tech: ["AI","On-Device Model"],
+              body: "7B 蒸馏模型在客服场景达到大模型 96% 的效果，推理成本仅为 1/9。",
+              metrics: [ {k:"效果保持", v:"96%"}, {k:"成本", v:"1/9"} ] },
+            { title: "多模态理解预研", owner: "罗成", cat: "progress", tech: ["AI","On-Device Model"],
+              body: "图文理解原型完成，票据识别准确率 94.2%，正在与文档产品线对接落地场景。" }
+          ]
+        },
+        {
+          name: "Recommendation Lab",
+          bu: "MX",
+          cards: [
+            { title: "首页信息流新模型全量", owner: "宋佳", cat: "result", tech: ["AI","Service"],
+              body: "多目标排序模型 v5 全量上线，人均时长 +4.3%，点击率 +2.1%，负反馈率持平。",
+              metrics: [ {k:"人均时长", v:"+4.3%"}, {k:"CTR", v:"+2.1%"} ] },
+            { title: "冷启动策略实验设计", owner: "唐睿", cat: "progress", tech: ["AI","Service"],
+              body: "新用户冷启动引入兴趣探索 bandit 策略，实验方案已评审通过。",
+              points: ["5% 流量实验两周", "核心观察次留与探索效率"] },
+            { title: "特征管道延迟风险", owner: "曹阳", cat: "risk", tech: ["AI","Platform"],
+              body: "实时特征管道 P99 延迟上涨至 900ms，影响排序时效性，正在做算子级优化。" },
+            { title: "季度 AB 实验汇总", owner: "邓婕", cat: "result", tech: ["AI","Data"],
+              body: "本季度共运行 47 组实验，13 组全量，累计贡献时长 +11.6%。",
+              metrics: [ {k:"实验数", v:"47"}, {k:"全量数", v:"13"} ] }
+          ]
+        }
+      ]
+    },
+    {
+      name: "CPT",
+      labs: [
+        {
+          name: "Frontend Lab",
+          bu: "VD",
+          cards: [
+            { title: "设计系统 2.0 组件迁移", owner: "苏航", cat: "progress", tech: ["Web","Platform"],
+              body: "核心 42 个组件完成迁移，覆盖 8 条产品线，视觉一致性问题工单下降 60%。",
+              metrics: [ {k:"组件迁移", v:"42/48"}, {k:"样式工单", v:"-60%"} ] },
+            { title: "首屏性能优化专项", owner: "龚雪", cat: "progress", tech: ["Web","Performance"],
+              body: "目标将主站 LCP 从 2.8s 压到 1.8s：路由级拆包、图片懒加载、SSR 缓存三管齐下。",
+              points: ["拆包方案已落地预发", "SSR 缓存下周灰度"] },
+            { title: "低端机型白屏问题", owner: "崔明", cats: ["result","risk"], tech: ["Web","Android"],
+              body: "Android 6 以下机型出现 0.4% 白屏率，定位为 polyfill 缺失，热修复已发布，观察中。" },
+            { title: "无障碍改造进度", owner: "潘婷", cat: "progress", tech: ["Web","Platform"],
+              body: "读屏适配覆盖核心交易链路，键盘导航覆盖率 78%，预计下月完成全站达标。",
+              metrics: [ {k:"键盘导航", v:"78%"} ] },
+            { title: "前端错误监控周报", owner: "袁凯", cat: "result", tech: ["Web","Service"],
+              body: "本周 JS 错误率 0.21%，环比下降 0.05pp，Top3 错误均已建单跟踪。",
+              metrics: [ {k:"JS 错误率", v:"0.21%"}, {k:"环比", v:"-0.05pp"} ] }
+          ]
+        },
+        {
+          name: "Mobile Lab",
+          bu: "MX",
+          cards: [
+            { title: "App 5.8 版本发布复盘", owner: "范军", cat: "result", tech: ["Android","iOS"],
+              body: "5.8 版本按期发布，崩溃率 0.03% 创历史新低，新增桌面小组件 DAU 渗透 12%。",
+              metrics: [ {k:"崩溃率", v:"0.03%"}, {k:"小组件渗透", v:"12%"} ] },
+            { title: "包体积瘦身计划", owner: "石兰", cat: "progress", tech: ["Android","On-Device Model"],
+              body: "安装包目标从 96MB 减到 80MB：无用资源清理、动态下发、图片格式升级。",
+              points: ["已识别冗余资源 9MB", "动态下发框架选型中"] },
+            { title: "推送到达率波动", owner: "姚远", cat: "risk", tech: ["Android","Service"],
+              body: "某厂商通道到达率下滑 6pp，已提交厂商工单并启用备用通道兜底。" },
+            { title: "跨端框架性能对比", owner: "侯磊", cat: "result", tech: ["Android","iOS"],
+              body: "新跨端框架在列表滚动帧率上接近原生（58 vs 60fps），内存占用低 15%，建议新业务试点。",
+              metrics: [ {k:"滚动帧率", v:"58fps"}, {k:"内存", v:"-15%"} ] }
+          ]
+        },
+        {
+          name: "Server Lab",
+          bu: "APC",
+          cards: [
+            { title: "订单链路幂等改造", owner: "白露", cat: "result", tech: ["Service","Platform"],
+              body: "订单创建与支付回调全链路幂等改造完成，重复下单投诉清零，压测通过 3 倍峰值。" },
+            { title: "微服务依赖治理", owner: "章斌", cat: "progress", tech: ["Service","Platform"],
+              body: "梳理出 17 处循环依赖与 9 个僵尸服务，计划两个月内完成解耦与下线。",
+              points: ["循环依赖 17 处", "僵尸服务 9 个", "每两周治理一批"] },
+            { title: "慢 SQL 治理红榜", owner: "宁檬", cat: "result", tech: ["Service","Data"],
+              body: "本周慢 SQL 数量从 214 降到 96，Top10 慢查询全部完成索引优化。",
+              metrics: [ {k:"慢 SQL", v:"214→96"} ] },
+            { title: "缓存击穿演练发现隐患", owner: "欧阳", cat: "risk", tech: ["Service","Platform"],
+              body: "故障演练发现热点 key 失效瞬间 DB 压力放大 12 倍，需引入热点探测与本地缓存兜底。",
+              points: ["隐患等级：高", "修复方案本周评审"] },
+            { title: "API 网关限流策略统一", owner: "司马", cat: "progress", tech: ["Service","Platform"],
+              body: "统一各业务线限流配置入口，支持按用户/接口/租户三维配额，已接入 6 条业务线。" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "PST",
+      labs: [
+        {
+          name: "Data Lab",
+          bu: "SR",
+          cards: [
+            { title: "实时数仓分层重构", owner: "秦风", cat: "result", tech: ["Platform","Data"],
+              body: "实时数仓 DWD/DWS 分层重构完成，核心报表端到端延迟从 15 分钟降到 90 秒。",
+              metrics: [ {k:"端到端延迟", v:"15min→90s"} ] },
+            { title: "指标口径统一专项", owner: "尤莉", cat: "progress", tech: ["Data","Service"],
+              body: "联合财务与运营统一 32 个核心指标口径，建设指标字典平台。",
+              points: ["已对齐 18/32 个指标", "字典平台原型下周演示"] },
+            { title: "凌晨批任务破线风险", owner: "许畅", cat: "risk", tech: ["Platform","Data"],
+              body: "用户画像批任务连续两天逼近 7:00 破线红线，已做分区裁剪优化，余量仍不足 30 分钟。",
+              points: ["需扩容或拆分任务", "本周给出扩容预算"] },
+            { title: "存储与计算成本周报", owner: "戚月", cat: "result", tech: ["Data","Platform"],
+              body: "数仓周成本环比下降 8%，主要来自生命周期治理与低频表归档。",
+              metrics: [ {k:"周成本", v:"-8%"}, {k:"归档表", v:"1.2k"} ] },
+            { title: "数据质量规则覆盖", owner: "邹毅", cat: "progress", tech: ["Data","Platform"],
+              body: "核心表质量规则覆盖率提升至 91%，本周拦截脏数据事故 3 起。" }
+          ]
+        },
+        {
+          name: "BI Lab",
+          bu: "VD",
+          cards: [
+            { title: "经营驾驶舱 2.0 上线", owner: "孔捷", cat: "result", tech: ["Data","Web"],
+              body: "管理层驾驶舱改版上线，支持钻取与移动端查看，周活跃管理层用户 86 人。",
+              metrics: [ {k:"周活跃", v:"86 人"} ] },
+            { title: "自助取数平台推广", owner: "严敏", cat: "progress", tech: ["Data","Service"],
+              body: "推动业务自助取数，减少临时取数工单。目标：季度末自助率 70%。",
+              points: ["当前自助率 41%", "下月开展 3 场培训"] },
+            { title: "报表口径不一致投诉", owner: "华安", cat: "risk", tech: ["Data","Service"],
+              body: "两条产品线 GMV 报表口径不一致引发业务投诉，已定位为退款扣减时点差异，本周统一。" },
+            { title: "查询引擎性能月报", owner: "金鑫", cat: "result", tech: ["Data","Platform"],
+              body: "OLAP 引擎升级后，P90 查询耗时 3.2s→1.1s，大查询排队现象基本消除。",
+              metrics: [ {k:"P90 耗时", v:"3.2s→1.1s"}, {k:"日均查询", v:"24k"} ] }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+/* ================================================================
+ * ② 渲染与计时逻辑
+ * ================================================================ */
+const DEFAULT_TEAMS = JSON.parse(JSON.stringify(CONFIG.teams));
+
+/* ---------- 页面头图（标题背景图） ----------
+ * 当前使用三星大厦（Samsung Town）照片，来源 Wikimedia Commons（CC BY-SA）。
+ * 替换为公司照片：把 HERO_IMAGE 设为图片 URL 或本地路径（如 "company.jpg"）；
+ * 设为空字符串 "" 则用三星蓝 SVG 占位背景。离线时远程照片不可用会自动回退到 SVG。 */
+const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Samsung_headquarters.jpg/1280px-Samsung_headquarters.jpg";
+const HERO_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300">' +
+  '<defs>' +
+  '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+  '<stop offset="0" stop-color="#1428a0"/><stop offset="0.55" stop-color="#102070"/><stop offset="1" stop-color="#0a1450"/>' +
+  '</linearGradient>' +
+  '<pattern id="d" width="42" height="42" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" opacity="0.12"/></pattern>' +
+  '<radialGradient id="glow" cx="0.8" cy="0.2" r="0.9"><stop offset="0" stop-color="#3b5bff" stop-opacity="0.55"/><stop offset="1" stop-color="#3b5bff" stop-opacity="0"/></radialGradient>' +
+  '</defs>' +
+  '<rect width="1200" height="300" fill="url(#g)"/>' +
+  '<rect width="1200" height="300" fill="url(#d)"/>' +
+  '<rect width="1200" height="300" fill="url(#glow)"/>' +
+  '<text x="60" y="165" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="bold" fill="#ffffff" letter-spacing="12">SAMSUNG</text>' +
+  '<text x="64" y="208" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#aebaff" letter-spacing="4">Electronics</text>' +
+  '</svg>';
+const DEFAULT_HERO = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(HERO_SVG);
+function applyHero() {
+  const hero = $("hero");
+  if (!hero) return;
+  const img = HERO_IMAGE || DEFAULT_HERO;
+  hero.style.backgroundImage = 'linear-gradient(rgba(8,14,40,.5), rgba(8,14,40,.62)), url("' + img + '"), url("' + DEFAULT_HERO + '")';
+}
+
+const CATS = {
+  result:   { label: "成果", order: 0 },
+  progress: { label: "进展", order: 1 },
+  risk:     { label: "风险", order: 2 }
+};
+const CAT_ORDER = ["result", "progress", "risk"];
+const BUS = ["VD", "APC", "MX", "SR"];   // 事业部标签
+function buOf(c, lab) { return c.bu || (lab && lab.bu) || "VD"; }
+
+const state = {
+  teamIndex: 0,
+  activeLabId: null,
+  paused: false,
+  labs: {}
+};
+let cardNav = { idx: null, ts: 0 };
+
+const $ = id => document.getElementById(id);
+const mainEl = $("main"), tabsEl = $("tabs"), labnavEl = $("labnav");
+const clockEl = $("clock"), cLab = $("cLab"), cTime = $("cTime"),
+      cSub = $("cSub"), cRing = $("cRing"),
+      btnPause = $("btnPause"), btnReset = $("btnReset");
+const RING_C = 2 * Math.PI * 52;
+function setRing(frac) {
+  if (!cRing) return;
+  cRing.style.strokeDasharray = RING_C;
+  cRing.style.strokeDashoffset = RING_C * (1 - Math.max(0, Math.min(1, frac)));
+}
+
+function labId(ti, li) { return "t" + ti + "l" + li; }
+function cardId(ti, li, ci) { return ti + "-" + li + "-" + ci; }
+function budgetOf(n) { return Math.min(n * CONFIG.secondsPerCard, CONFIG.maxLabSeconds); }
+function fmt(sec) {
+  const neg = sec < 0, s = Math.floor(Math.abs(sec));
+  return (neg ? "-" : "") + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+/* 多类型标签：优先级 成果 > 进展 > 风险 */
+function normalizeCats(arr) {
+  const out = [];
+  (arr || []).forEach(k => { if (CATS[k] && !out.includes(k)) out.push(k); });
+  out.sort((a, b) => CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b));
+  return out.length ? out : ["progress"];
+}
+function catsOf(c) {
+  if (Array.isArray(c.cats) && c.cats.length) return normalizeCats(c.cats);
+  return normalizeCats([c.cat || "progress"]);
+}
+function primaryCat(c) { return catsOf(c)[0]; }
+/* 三段正文（背景/现状/目标）+ 原文：兼容旧字段 body/points/metrics */
+function sectionsOf(c, lab) {
+  const status = c.status || c.body || "";
+  const goal = c.goal || (c.points && c.points.length ? c.points.join("；")
+    : (c.metrics && c.metrics.length ? c.metrics.map(m => m.k + " " + m.v).join("；") : "持续推进并达成预期目标"));
+  const background = c.background || ((lab ? lab.name + " · " : "") + (c.tech || []).join(" / ") + " 方向");
+  const source = c.source || (background + "。" + status + "。" + goal + "。");
+  return { background, status, goal, source };
+}
+function sectionHtml(label, text) {
+  if (!text) return "";
+  return '<div class="card-section"><div class="sec-label">' + label + "</div><p>" + esc(text) + "</p></div>";
+}
+function ensureLabState(id, n) {
+  const b = budgetOf(n);
+  if (!state.labs[id]) { state.labs[id] = { budget: b, remaining: b, started: false }; }
+  else {
+    const st = state.labs[id];
+    if (st.budget !== b) { const used = st.budget - st.remaining; st.budget = b; st.remaining = b - used; }
+  }
+  return state.labs[id];
+}
+/* 按第一类标签分组（成果→进展→风险），组内保持原顺序 */
+function groupCards(cards) {
+  const g = { result: [], progress: [], risk: [] };
+  cards.forEach((c, ci) => g[primaryCat(c)].push({ c, ci }));
+  return g;
+}
+
+/* ---------- 内容持久化（整体保存，支持增删改） ---------- */
+const CONTENT_KEY = "wm-content";
+function loadContent() {
+  try {
+    const s = JSON.parse(localStorage.getItem(CONTENT_KEY) || "null");
+    if (Array.isArray(s) && s.length) CONFIG.teams = s;
+  } catch (e) {}
+}
+function saveContent() {
+  try { localStorage.setItem(CONTENT_KEY, JSON.stringify(CONFIG.teams)); } catch (e) {}
+}
+function resetContent() {
+  CONFIG.teams = JSON.parse(JSON.stringify(DEFAULT_TEAMS));
+  try { localStorage.removeItem(CONTENT_KEY); } catch (e) {}
+  state.labs = {}; state.activeLabId = null; state.paused = false; cardNav.idx = null;
+  renderTabs(); renderTeam(); syncHeaderHeight();
+  window.scrollTo({ top: 0, behavior: "auto" });
+  updateActiveLab(); updateClock(); renderOverview();
+}
+/* 把表单原始字符串解析为卡片数据（纯函数，便于测试） */
+function parseEdit(raw, fallback) {
+  return {
+    title: (raw.title || "").trim() || fallback.title,
+    owner: (raw.owner || "").trim(),
+    cats: normalizeCats(raw.cats && raw.cats.length ? raw.cats : catsOf(fallback)),
+    bu: BUS.includes(raw.bu) ? raw.bu : (fallback.bu || "VD"),
+    tech: (raw.tech || "").split(/[,，]/).map(s => s.trim()).filter(Boolean),
+    background: (raw.background || "").trim(),
+    status: (raw.status || "").trim(),
+    goal: (raw.goal || "").trim(),
+    source: (raw.source || "").trim()
+  };
+}
+
+/* ---------- 渲染 ---------- */
+function renderTabs() {
+  tabsEl.innerHTML = "";
+  CONFIG.teams.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.className = "tab" + (i === state.teamIndex ? " active" : "");
+    b.textContent = t.name;
+    b.onclick = () => switchTeam(i);
+    tabsEl.appendChild(b);
+  });
+}
+
+function buildCard(c, ti, li, ci) {
+  const cats = catsOf(c);
+  const primary = cats[0];
+  const lab = CONFIG.teams[ti].labs[li];
+  const bu = buOf(c, lab);
+  const sec = sectionsOf(c, lab);
+  const card = document.createElement("article");
+  card.className = "card cat-" + primary;
+  card.dataset.id = cardId(ti, li, ci);
+
+  // 顶部：多个分类标签 + 事业部标签 + 技术标签 + 编辑按钮
+  const top = document.createElement("div");
+  top.className = "card-top";
+  cats.forEach(k => {
+    const pill = document.createElement("span");
+    pill.className = "cat-pill cat-" + k;
+    pill.textContent = CATS[k].label;
+    top.appendChild(pill);
+  });
+  const buChip = document.createElement("span");
+  buChip.className = "bu-chip";
+  buChip.title = "事业部";
+  buChip.textContent = bu;
+  top.appendChild(buChip);
+  const chips = document.createElement("span");
+  chips.className = "tech-chips";
+  (c.tech || []).forEach(t => { const i = document.createElement("i"); i.textContent = t; chips.appendChild(i); });
+  top.appendChild(chips);
+  const editBtn = document.createElement("button");
+  editBtn.className = "card-edit";
+  editBtn.title = "编辑卡片";
+  editBtn.textContent = "✎";
+  editBtn.onclick = () => enterEdit(card, c, ti, li, ci);
+  top.appendChild(editBtn);
+  card.appendChild(top);
+
+  // 正文：标题 + 汇报人 + 背景/现状/目标 三段纯文本（无框框）
+  const bodyWrap = document.createElement("div");
+  bodyWrap.innerHTML = "<h3>" + esc(c.title) + "</h3>" +
+    '<div class="owner">' + esc(c.owner) + "</div>" +
+    sectionHtml("背景", sec.background) +
+    sectionHtml("现状", sec.status) +
+    sectionHtml("目标", sec.goal);
+  card.appendChild(bodyWrap);
+
+  // 底部「原文」折叠行（右侧三角形展开）
+  const srcWrap = document.createElement("div");
+  srcWrap.className = "card-source";
+  srcWrap.innerHTML = '<button class="src-toggle" title="展开/折叠原文"><span>原文</span><span class="tri">▶</span></button>' +
+    '<div class="src-body" hidden>' + esc(sec.source) + "</div>";
+  card.appendChild(srcWrap);
+  const st = srcWrap.querySelector(".src-toggle"), sb = srcWrap.querySelector(".src-body");
+  if (st && sb) st.onclick = () => { const open = sb.hidden; sb.hidden = !open; srcWrap.classList.toggle("open", open); };
+  return card;
+}
+
+function renderTeam() {
+  const team = CONFIG.teams[state.teamIndex];
+  const ti = state.teamIndex;
+  labnavEl.innerHTML = '<span class="hint">快速跳转：</span>';
+  mainEl.innerHTML = "";
+
+  team.labs.forEach((lab, li) => {
+    const id = labId(ti, li);
+    const st = ensureLabState(id, lab.cards.length);
+
+    const chip = document.createElement("button");
+    chip.className = "lab-chip";
+    chip.id = "chip-" + id;
+    chip.innerHTML = esc(lab.name) +
+      ' <span style="color:#9aa3b5;font-size:12px">' + lab.cards.length + "卡</span>";
+    chip.onclick = () => { const sec = $("sec-" + id); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    labnavEl.appendChild(chip);
+
+    const sec = document.createElement("section");
+    sec.className = "lab";
+    sec.id = "sec-" + id;
+    sec.dataset.lab = id;
+
+    const head = document.createElement("div");
+    head.className = "lab-head";
+    const counts = { result: 0, progress: 0, risk: 0 };
+    lab.cards.forEach(c => catsOf(c).forEach(k => counts[k]++));
+    const summary = CAT_ORDER.map(k => '<span class="sm cat-' + k + '">' + CATS[k].label + " " + counts[k] + "</span>").join("");
+    head.innerHTML = "<h2>" + esc(lab.name) + "</h2>" +
+      '<span class="meta">' + lab.cards.length + " 项</span>" +
+      '<span class="lab-summary">' + summary + "</span>" +
+      '<span class="lab-time"><span class="budget">限时 ' + fmt(st.budget) + '</span><span class="used" id="used-' + id + '">未开始</span></span>';
+    sec.appendChild(head);
+
+    const groups = groupCards(lab.cards);
+    CAT_ORDER.forEach(catKey => {
+      const items = groups[catKey];
+      if (!items.length) return;
+      const group = document.createElement("div");
+      group.className = "cat-group";
+      const ghead = document.createElement("div");
+      ghead.className = "cat-head cat-" + catKey;
+      ghead.innerHTML = '<span class="cat-name cat-' + catKey + '">' + CATS[catKey].label + "</span>" +
+        '<span class="cat-count">' + items.length + " 项</span>" +
+        '<span class="cat-tip">' + (catKey === "result" ? "已完成成果" : catKey === "progress" ? "进行中工作" : "风险与问题") + "</span>";
+      group.appendChild(ghead);
+      const mas = document.createElement("div");
+      mas.className = "masonry";
+      items.forEach(({ c, ci }) => mas.appendChild(buildCard(c, ti, li, ci)));
+      group.appendChild(mas);
+      sec.appendChild(group);
+    });
+
+    mainEl.appendChild(sec);
+  });
+
+  const spacer = document.createElement("div");
+  spacer.style.height = "40vh";
+  mainEl.appendChild(spacer);
+  refreshAllLabBadges();
+  updateCardFade();
+}
+
+function renderTeamKeepScroll() {
+  const y = window.scrollY;
+  renderTeam();
+  syncHeaderHeight();
+  window.scrollTo({ top: y, behavior: "auto" });
+  updateActiveLab();
+  updateClock();
+}
+
+function switchTeam(i) {
+  if (i === state.teamIndex) return;
+  state.teamIndex = i;
+  state.activeLabId = null;
+  state.paused = false;
+  cardNav.idx = null;
+  renderTabs();
+  renderTeam();
+  syncHeaderHeight();
+  window.scrollTo({ top: 0, behavior: "auto" });
+  requestAnimationFrame(updateActiveLab);
+  updateClock();
+}
+
+/* ---------- 卡片编辑 ---------- */
+function enterEdit(card, c, ti, li, ci) {
+  const cats = catsOf(c);
+  const lab = CONFIG.teams[ti].labs[li];
+  const bu = buOf(c, lab);
+  const sec = sectionsOf(c, lab);
+  card.classList.add("editing");
+  const techStr = (c.tech || []).join(", ");
+  card.innerHTML =
+    '<div class="edit-form">' +
+    '<label>标题<input name="title" value="' + esc(c.title) + '"></label>' +
+    '<div class="edit-row">' +
+      '<label>汇报人<input name="owner" value="' + esc(c.owner) + '"></label>' +
+      '<label>事业部标签<select name="bu">' +
+        BUS.map(b => '<option value="' + b + '"' + (b === bu ? " selected" : "") + ">" + b + "</option>").join("") +
+      "</select></label>" +
+    "</div>" +
+    '<div class="edit-cats"><span class="ec-label">类型标签（可多选 · 优先级 成果&gt;进展&gt;风险）</span><div class="ck-row">' +
+      CAT_ORDER.map(k => '<label class="ck cat-' + k + '"><input type="checkbox" name="cat" value="' + k + '"' + (cats.includes(k) ? " checked" : "") + "><span>" + CATS[k].label + "</span></label>").join("") +
+    "</div></div>" +
+    '<label>技术标签（逗号分隔）<input name="tech" value="' + esc(techStr) + '"></label>' +
+    '<label>背景<textarea name="background">' + esc(sec.background) + "</textarea></label>" +
+    '<label>现状<textarea name="status">' + esc(sec.status) + "</textarea></label>" +
+    '<label>目标<textarea name="goal">' + esc(sec.goal) + "</textarea></label>" +
+    '<label>原文（来源完整信息）<textarea name="source">' + esc(sec.source) + "</textarea></label>" +
+    '<div class="edit-btns"><button class="edit-cancel">取消</button><button class="edit-save">保存</button></div>' +
+    "</div>";
+  const q = n => card.querySelector('[name="' + n + '"]');
+  const cancelBtn = card.querySelector(".edit-cancel");
+  if (cancelBtn) cancelBtn.onclick = () => renderTeamKeepScroll();
+  const saveBtn = card.querySelector(".edit-save");
+  if (saveBtn) saveBtn.onclick = () => {
+    const raw = {
+      title: q("title").value, owner: q("owner").value, bu: q("bu").value, tech: q("tech").value,
+      cats: Array.from(card.querySelectorAll('input[name="cat"]:checked')).map(i => i.value),
+      background: q("background").value, status: q("status").value, goal: q("goal").value, source: q("source").value
+    };
+    const data = parseEdit(raw, c);
+    Object.assign(c, data);
+    saveContent();
+    renderTeamKeepScroll();
+  };
+  const tf = q("title"); if (tf) tf.focus();
+}
+
+/* ---------- 滚动判定 ---------- */
+function updateActiveLab() {
+  const anchor = window.innerHeight * 0.35;
+  const secs = Array.from(mainEl.querySelectorAll("section.lab"));
+  if (!secs.length) return;
+  let found = null;
+  for (const s of secs) {
+    const r = s.getBoundingClientRect();
+    if (r.top <= anchor && r.bottom >= anchor) { found = s.dataset.lab; break; }
+  }
+  if (found === null) {
+    const first = secs[0].getBoundingClientRect();
+    const last = secs[secs.length - 1].getBoundingClientRect();
+    if (anchor < first.top || anchor > last.bottom) found = null;
+    else found = state.activeLabId;
+  }
+  if (found !== state.activeLabId) {
+    state.activeLabId = found;
+    state.paused = false;
+    updateClock();
+    refreshAllLabBadges();
+  }
+}
+function updateCardFade() {
+  const bar = document.querySelector(".topbar");
+  const lh = document.querySelector(".lab-head");
+  const ch = document.querySelector(".cat-head");
+  const fadeLine = (bar ? bar.offsetHeight : 0) + (lh ? lh.offsetHeight : 0) + (ch ? ch.offsetHeight : 0);
+  const zone = 150;
+  Array.from(mainEl.querySelectorAll(".card")).forEach(card => {
+    const r = card.getBoundingClientRect();
+    let op = 1;
+    if (r.top < fadeLine) {                 // 卡片顶边进入吸顶栏即开始淡出
+      const overlap = fadeLine - r.top;
+      op = Math.max(0.08, 1 - overlap / zone);
+    }
+    card.style.opacity = op.toFixed(3);
+  });
+}
+let scrollTick = false;
+window.addEventListener("scroll", () => {
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => { scrollTick = false; updateActiveLab(); updateCardFade(); });
+}, { passive: true });
+window.addEventListener("resize", () => { updateActiveLab(); updateCardFade(); clampClock(); });
+
+/* ---------- 计时循环 ---------- */
+let lastTs = performance.now();
+let ovTick = 0;
+setInterval(() => {
+  const now = performance.now();
+  const dt = (now - lastTs) / 1000;
+  lastTs = now;
+  const id = state.activeLabId;
+  if (id && !state.paused && state.labs[id]) {
+    const st = state.labs[id];
+    st.remaining -= dt;
+    st.started = true;
+    updateClock();
+    updateLabBadge(id);
+    if (++ovTick % 5 === 0) renderOverview();
+  }
+}, 200);
+
+/* ---------- 时钟与状态 ---------- */
+function statusOf(id) {
+  const st = state.labs[id];
+  if (!st) return "idle";
+  if (st.remaining < 0) return "over";
+  if (id === state.activeLabId && state.paused) return "paused";
+  if (st.remaining <= CONFIG.warnSeconds && st.started) return "warn";
+  if (id === state.activeLabId) return "running";
+  if (st.started) return "used";
+  return "idle";
+}
+function updateClock() {
+  const id = state.activeLabId;
+  const st = id ? state.labs[id] : null;
+  clockEl.classList.remove("idle", "warn", "over", "paused");
+  if (!id || !st) {
+    clockEl.classList.add("idle");
+    cLab.textContent = "未开始"; cTime.textContent = "--:--";
+    const ms = meetingStats();
+    cSub.textContent = "会议总剩余 " + fmt(Math.max(0, ms.totalRemaining)) + " · 滚动到 Lab 开始";
+    setRing(1);
+    btnPause.disabled = true; btnReset.disabled = true; btnPause.textContent = "暂停";
+    document.title = "公司周会汇报";
+    return;
+  }
+  const team = CONFIG.teams[state.teamIndex];
+  const li = parseInt(id.slice(id.indexOf("l") + 1), 10);
+  const lab = team.labs[li];
+  const status = statusOf(id);
+  cLab.textContent = lab.name;
+  cTime.textContent = fmt(st.remaining);
+  btnPause.disabled = false; btnReset.disabled = false;
+  btnPause.textContent = state.paused ? "继续" : "暂停";
+  const used = st.budget - st.remaining;
+  const frac = st.remaining / st.budget;
+  if (status === "over") {
+    clockEl.classList.add("over");
+    cSub.textContent = "已超时 " + fmt(-st.remaining) + " · 请尽快收尾";
+    setRing(0);
+  } else if (state.paused) {
+    clockEl.classList.add("paused");
+    cSub.textContent = "已暂停 · 已用 " + fmt(Math.max(0, used)) + " / " + fmt(st.budget);
+    setRing(frac);
+  } else {
+    if (status === "warn") clockEl.classList.add("warn");
+    cSub.textContent = lab.cards.length + " 张卡片 · 限时 " + fmt(st.budget) + (status === "warn" ? " · 最后 1 分钟！" : "");
+    setRing(frac);
+  }
+  document.title = (status === "over" ? "⚠ 超时 " : "") + fmt(st.remaining) + " · " + lab.name;
+}
+function updateLabBadge(id) {
+  const el = $("used-" + id), dot = $("dot-" + id), chip = $("chip-" + id);
+  const st = state.labs[id];
+  if (!el || !st) return;
+  const status = statusOf(id), used = st.budget - st.remaining;
+  el.className = "used";
+  if (status === "over") { el.classList.add("over"); el.textContent = "超时 " + fmt(-st.remaining); }
+  else if (status === "warn") { el.classList.add("warn"); el.textContent = "剩余 " + fmt(st.remaining); }
+  else if (status === "paused") { el.classList.add("paused"); el.textContent = "已暂停 · 已用 " + fmt(Math.max(0, used)); }
+  else if (status === "running") { el.textContent = "计时中 · 已用 " + fmt(Math.max(0, used)); }
+  else if (status === "used") { el.textContent = "已汇报 " + fmt(Math.max(0, used)); }
+  else { el.textContent = "未开始"; }
+  if (dot) dot.className = "dot " + (status === "idle" ? "" : status);
+  if (chip) chip.classList.toggle("current", id === state.activeLabId);
+}
+function refreshAllLabBadges() { Object.keys(state.labs).forEach(updateLabBadge); }
+
+/* ---------- 手动控制 ---------- */
+btnPause.onclick = () => {
+  if (!state.activeLabId) return;
+  state.paused = !state.paused;
+  updateClock(); updateLabBadge(state.activeLabId);
+};
+btnReset.onclick = () => {
+  const id = state.activeLabId;
+  if (!id || !state.labs[id]) return;
+  const st = state.labs[id];
+  st.remaining = st.budget; st.started = false; state.paused = false;
+  updateClock(); updateLabBadge(id);
+};
+$("cToggle").onclick = () => {
+  clockEl.classList.toggle("collapsed");
+  $("cToggle").textContent = clockEl.classList.contains("collapsed") ? "▴" : "▾";
+};
+
+/* ---------- 时钟拖动定位（鼠标/触摸，位置持久化） ---------- */
+const CLOCK_POS_KEY = "wm-clock-pos";
+function clampClock() {
+  if (!clockEl.style.left) return;
+  const w = clockEl.offsetWidth, h = clockEl.offsetHeight;
+  let x = parseFloat(clockEl.style.left), y = parseFloat(clockEl.style.top);
+  x = Math.max(4, Math.min(window.innerWidth - w - 4, x));
+  y = Math.max(4, Math.min(window.innerHeight - h - 4, y));
+  clockEl.style.left = x + "px"; clockEl.style.top = y + "px";
+}
+function saveClockPos() {
+  try { localStorage.setItem(CLOCK_POS_KEY, JSON.stringify({ left: clockEl.style.left, top: clockEl.style.top })); } catch (e) {}
+}
+function loadClockPos() {
+  try {
+    const p = JSON.parse(localStorage.getItem(CLOCK_POS_KEY) || "null");
+    if (p && p.left && p.top) {
+      clockEl.style.left = p.left; clockEl.style.top = p.top;
+      clockEl.style.right = "auto"; clockEl.style.bottom = "auto";
+      clampClock();
+    }
+  } catch (e) {}
+}
+function resetClockPos() {
+  clockEl.style.left = ""; clockEl.style.top = "";
+  clockEl.style.right = ""; clockEl.style.bottom = "";   // 回退到 CSS 默认右上角
+  try { localStorage.removeItem(CLOCK_POS_KEY); } catch (e) {}
+}
+(function makeClockDraggable() {
+  let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  clockEl.addEventListener("pointerdown", e => {
+    if (e.target.closest && e.target.closest("button")) return;   // 按钮上不触发拖动
+    dragging = true;
+    const r = clockEl.getBoundingClientRect();
+    sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+    clockEl.style.left = r.left + "px"; clockEl.style.top = r.top + "px";
+    clockEl.style.right = "auto"; clockEl.style.bottom = "auto";
+    clockEl.classList.add("dragging");
+    if (clockEl.setPointerCapture) { try { clockEl.setPointerCapture(e.pointerId); } catch (err) {} }
+    e.preventDefault();
+  });
+  clockEl.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const w = clockEl.offsetWidth, h = clockEl.offsetHeight;
+    let nx = ox + (e.clientX - sx), ny = oy + (e.clientY - sy);
+    nx = Math.max(4, Math.min(window.innerWidth - w - 4, nx));
+    ny = Math.max(4, Math.min(window.innerHeight - h - 4, ny));
+    clockEl.style.left = nx + "px"; clockEl.style.top = ny + "px";
+  });
+  function end() { if (!dragging) return; dragging = false; clockEl.classList.remove("dragging"); saveClockPos(); }
+  clockEl.addEventListener("pointerup", end);
+  clockEl.addEventListener("pointercancel", end);
+})();
+$("btnClockHome").onclick = resetClockPos;
+
+/* ---------- 主题 ---------- */
+const THEMES = [
+  { id: "default",  name: "简约", desc: "干净留白 · 柔和圆角", sw: ["#2f54eb", "#f4f6fa"] },
+  { id: "vivid",    name: "活力", desc: "饱满大圆角 · 粗体",   sw: ["#1428a0", "#f4f6fc"] },
+  { id: "material", name: "质感", desc: "层叠阴影 ·  tonal",   sw: ["#6750a4", "#fef7ff"] },
+  { id: "fluent",   name: "方正", desc: "利落边框 · 亚克力",   sw: ["#0f6cbd", "#f5f5f5"] },
+  { id: "dark",     name: "深邃", desc: "暗色 · 高对比",       sw: ["#5b7cfa", "#0f1420"] },
+  { id: "project",  name: "投影", desc: "大字体 · 投影观看",   sw: ["#0033cc", "#ffffff"] }
+];
+let currentTheme = "default";
+function applyTheme(id) {
+  currentTheme = id;
+  if (id === "default") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", id);
+  try { localStorage.setItem("wm-theme", id); } catch (e) {}
+  const menu = $("themeMenu");
+  if (menu) Array.from(menu.querySelectorAll(".theme-opt")).forEach(o =>
+    o.classList.toggle("active", o.dataset.theme === id));
+}
+function buildThemeMenu() {
+  const menu = $("themeMenu");
+  menu.innerHTML = "";
+  THEMES.forEach(t => {
+    const b = document.createElement("button");
+    b.className = "theme-opt";
+    b.dataset.theme = t.id;
+    b.innerHTML = '<span class="theme-sw"><i style="background:' + t.sw[0] + '"></i>' +
+      '<i style="background:' + t.sw[1] + '"></i></span>' +
+      '<span class="theme-name"><span>' + t.name + '</span>' +
+      '<span class="theme-desc">' + (t.desc || "") + '</span></span>';
+    b.onclick = () => { applyTheme(t.id); menu.hidden = true; };
+    menu.appendChild(b);
+  });
+}
+
+/* ---------- 导出 Markdown ---------- */
+function buildMarkdown(scope) {
+  const teams = scope === "current" ? [CONFIG.teams[state.teamIndex]] : CONFIG.teams;
+  const d = new Date();
+  const L = [];
+  L.push("# 公司周会汇报");
+  L.push("");
+  L.push("> 导出时间：" + d.toLocaleString("zh-CN") + " ｜ 计时规则：每张卡片 " +
+    (CONFIG.secondsPerCard / 60) + " 分钟，单个 Lab 上限 " + (CONFIG.maxLabSeconds / 60) + " 分钟");
+  L.push("");
+  teams.forEach(team => {
+    L.push("## " + team.name);
+    L.push("");
+    team.labs.forEach(lab => {
+      L.push("### " + lab.name);
+      L.push("");
+      L.push("- 卡片数：" + lab.cards.length + " ｜ 限时：" + fmt(budgetOf(lab.cards.length)));
+      L.push("");
+      const groups = groupCards(lab.cards);
+      let n = 0;
+      CAT_ORDER.forEach(catKey => {
+        groups[catKey].forEach(({ c }) => {
+          n++;
+          L.push("#### " + n + ". " + c.title);
+          L.push("");
+          L.push("- 汇报人：" + c.owner);
+          L.push("- 类型：" + catsOf(c).map(k => CATS[k].label).join("、"));
+          L.push("- 事业部：" + buOf(c, lab));
+          if (c.tech && c.tech.length) L.push("- 技术标签：" + c.tech.join("、"));
+          const sec = sectionsOf(c, lab);
+          L.push("- 背景：" + sec.background);
+          L.push("- 现状：" + sec.status);
+          L.push("- 目标：" + sec.goal);
+          L.push("- 原文：" + sec.source);
+          L.push("");
+        });
+      });
+    });
+  });
+  return L.join("\n");
+}
+function exportMarkdown(scope) {
+  const md = buildMarkdown(scope);
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const d = new Date();
+  const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  const suffix = scope === "current" ? "_" + CONFIG.teams[state.teamIndex].name : "";
+  a.href = url;
+  a.download = "周会汇报" + suffix + "_" + stamp + ".md";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+}
+
+/* ---------- Page Up / Page Down 逐卡翻动 ---------- */
+function cardScrollOffset(card) {
+  const bar = document.querySelector(".topbar");
+  const headerH = bar ? bar.offsetHeight : 0;
+  let labH = 0, catH = 0;
+  if (card) {
+    const sec = card.closest("section.lab");
+    const lh = sec && sec.querySelector(".lab-head");
+    if (lh) labH = lh.offsetHeight;
+    const grp = card.closest(".cat-group");
+    const ch = grp && grp.querySelector(".cat-head");
+    if (ch) catH = ch.offsetHeight;
+  }
+  return headerH + labH + catH + 14;
+}
+function moveCard(dir) {
+  const cards = Array.from(mainEl.querySelectorAll(".card"));
+  if (!cards.length) return;
+  const now = performance.now();
+  let base;
+  if (cardNav.idx !== null && now - cardNav.ts < 700) {
+    base = cardNav.idx;
+  } else {
+    const offset = cardScrollOffset(cards[0]);
+    base = 0; let best = Infinity;
+    cards.forEach((c, i) => {
+      const d = Math.abs(c.getBoundingClientRect().top - offset);
+      if (d < best) { best = d; base = i; }
+    });
+  }
+  const target = Math.max(0, Math.min(cards.length - 1, base + dir));
+  cardNav.idx = target; cardNav.ts = now;
+  const card = cards[target];
+  const y = card.getBoundingClientRect().top + window.scrollY - cardScrollOffset(card);
+  window.scrollTo({ top: y, behavior: "smooth" });
+  card.classList.add("nav-flash");
+  setTimeout(() => card.classList.remove("nav-flash"), 900);
+}
+function nextLab() {
+  const team = CONFIG.teams[state.teamIndex];
+  let li = 0;
+  if (state.activeLabId) {
+    const cur = parseInt(state.activeLabId.slice(state.activeLabId.indexOf("l") + 1), 10);
+    li = (cur + 1) % team.labs.length;
+  }
+  const sec = $("sec-" + labId(state.teamIndex, li));
+  if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+/* ---------- V1.5：会议总览 ---------- */
+function meetingStats() {
+  let totalBudget = 0, totalUsed = 0, overCount = 0, labCount = 0, cardCount = 0;
+  CONFIG.teams.forEach((t, ti) => t.labs.forEach((l, li) => {
+    const b = budgetOf(l.cards.length);
+    totalBudget += b; labCount++; cardCount += l.cards.length;
+    const st = state.labs[labId(ti, li)];
+    if (st) { totalUsed += st.budget - st.remaining; if (st.remaining < 0) overCount++; }
+  }));
+  return { totalBudget, totalUsed, totalRemaining: totalBudget - totalUsed, overCount, labCount, cardCount };
+}
+function teamStats(ti) {
+  let budget = 0, used = 0;
+  CONFIG.teams[ti].labs.forEach((l, li) => {
+    budget += budgetOf(l.cards.length);
+    const st = state.labs[labId(ti, li)];
+    if (st) used += st.budget - st.remaining;
+  });
+  return { budget, used };
+}
+function statBox(v, k, over) {
+  return '<div class="ov-stat"><div class="v' + (over ? " over" : "") + '">' + v + '</div><div class="k">' + k + "</div></div>";
+}
+function renderOverview() {
+  const ov = $("overview");
+  if (!ov || ov.hidden) return;
+  const ms = meetingStats();
+  $("ovStats").innerHTML =
+    statBox(fmt(ms.totalBudget), "会议总时长") +
+    statBox(fmt(Math.max(0, ms.totalUsed)), "已汇报") +
+    statBox(fmt(Math.max(0, ms.totalRemaining)), "剩余", ms.totalRemaining < 0) +
+    statBox(ms.cardCount + " 张", "卡片总数") +
+    statBox(ms.overCount + " 个", "超时 Lab", ms.overCount > 0);
+  $("ovTeams").innerHTML = CONFIG.teams.map((t, ti) => {
+    const ts = teamStats(ti);
+    const pct = ts.budget ? Math.min(100, Math.max(0, ts.used / ts.budget * 100)) : 0;
+    const over = ts.used > ts.budget;
+    return '<div class="ov-team"><span class="nm">' + esc(t.name) + '</span>' +
+      '<span class="bar"><i class="' + (over ? "over" : "") + '" style="width:' + pct + '%"></i></span>' +
+      '<span class="fig">' + fmt(Math.max(0, ts.used)) + " / " + fmt(ts.budget) + "</span></div>";
+  }).join("");
+}
+
+/* ---------- V1.5：导出菜单 / 复制 ---------- */
+function buildExportMenu() {
+  const menu = $("exportMenu");
+  menu.innerHTML = "";
+  [
+    { label: "导出全部团队", fn: () => exportMarkdown("all") },
+    { label: "导出当前 Team", fn: () => exportMarkdown("current") },
+    { label: "复制 Markdown 到剪贴板", fn: copyMarkdown }
+  ].forEach(o => {
+    const b = document.createElement("button");
+    b.className = "theme-opt";
+    b.innerHTML = '<span class="theme-name"><span>' + o.label + "</span></span>";
+    b.onclick = () => { o.fn(); menu.hidden = true; };
+    menu.appendChild(b);
+  });
+}
+function copyMarkdown() {
+  const md = buildMarkdown("all");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => flashToast("已复制 Markdown")).catch(() => fallbackCopy(md));
+  } else fallbackCopy(md);
+}
+function fallbackCopy(md) {
+  const ta = document.createElement("textarea");
+  ta.value = md; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); flashToast("已复制 Markdown"); } catch (e) { flashToast("复制失败，请改用导出"); }
+  ta.remove();
+}
+let toastTimer = null;
+function flashToast(msg) {
+  let t = $("toast");
+  if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+/* ---------- V1.5：帮助 / 回到顶部 / 滚动进度 ---------- */
+function toggleHelp(force) {
+  const h = $("helpOverlay");
+  h.hidden = force !== undefined ? !force : !h.hidden;
+}
+function updateScrollUI() {
+  const doc = document.documentElement;
+  const max = doc.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+  const bar = $("scrollProgressBar"); if (bar) bar.style.width = pct + "%";
+  const bt = $("backTop"); if (bt) bt.classList.toggle("show", window.scrollY > 400);
+}
+window.addEventListener("scroll", updateScrollUI, { passive: true });
+
+window.addEventListener("keydown", e => {
+  const t = e.target;
+  const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+  if (e.key === "Escape") {
+    if (!$("helpOverlay").hidden) { toggleHelp(false); return; }
+    Array.from(document.querySelectorAll(".theme-menu")).forEach(m => m.hidden = true);
+    if (mainEl.querySelector(".card.editing")) renderTeamKeepScroll();
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (typing) return;
+  const k = e.key;
+  if (k === "PageDown" || k === "ArrowDown") { e.preventDefault(); moveCard(1); }
+  else if (k === "PageUp" || k === "ArrowUp") { e.preventDefault(); moveCard(-1); }
+  else if (k === "t" || k === "T") { e.preventDefault(); switchTeam((state.teamIndex + 1) % CONFIG.teams.length); }
+  else if (k === "l" || k === "L") { e.preventDefault(); nextLab(); }
+  else if (k === " ") { e.preventDefault(); if (state.activeLabId) { state.paused = !state.paused; updateClock(); updateLabBadge(state.activeLabId); } }
+  else if (k === "Home") { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  else if (k === "End") { e.preventDefault(); window.scrollTo({ top: doc_scrollHeight(), behavior: "smooth" }); }
+  else if (k === "?") { e.preventDefault(); toggleHelp(); }
+  else if (/^[1-9]$/.test(k)) { const ti = parseInt(k, 10) - 1; if (ti < CONFIG.teams.length) { e.preventDefault(); switchTeam(ti); } }
+});
+function doc_scrollHeight() { return document.documentElement.scrollHeight; }
+
+/* ---------- 顶栏 / Lab 行高度自适应 ---------- */
+function syncHeaderHeight() {
+  const bar = document.querySelector(".topbar");
+  if (bar) document.documentElement.style.setProperty("--header-h", bar.offsetHeight + "px");
+  const lh = document.querySelector(".lab-head");
+  if (lh) document.documentElement.style.setProperty("--labhead-h", lh.offsetHeight + "px");
+}
+window.addEventListener("resize", syncHeaderHeight);
+if (typeof ResizeObserver !== "undefined" && document.querySelector(".topbar")) {
+  new ResizeObserver(syncHeaderHeight).observe(document.querySelector(".topbar"));
+}
+
+/* ---------- 启动 ---------- */
+(function init() {
+  const d = new Date();
+  const week = ["日","一","二","三","四","五","六"][d.getDay()];
+  $("today").textContent = d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日 · 星期" + week;
+  loadContent();
+  applyHero();
+  loadClockPos();
+  renderTabs();
+  renderTeam();
+  syncHeaderHeight();
+
+  buildThemeMenu();
+  let saved = "default";
+  try { saved = localStorage.getItem("wm-theme") || "default"; } catch (e) {}
+  if (!THEMES.some(t => t.id === saved)) saved = "default";
+  applyTheme(saved);
+  buildExportMenu();
+
+  $("btnTheme").onclick = e => { e.stopPropagation(); $("exportMenu").hidden = true; const m = $("themeMenu"); m.hidden = !m.hidden; };
+  $("btnExport").onclick = e => { e.stopPropagation(); $("themeMenu").hidden = true; const m = $("exportMenu"); m.hidden = !m.hidden; };
+  $("btnOverview").onclick = () => { const ov = $("overview"); ov.hidden = !ov.hidden; renderOverview(); };
+  $("btnHelp").onclick = () => toggleHelp();
+  $("helpClose").onclick = () => toggleHelp(false);
+  $("helpOverlay").onclick = e => { if (e.target === $("helpOverlay")) toggleHelp(false); };
+  $("btnResetContent").onclick = () => { if (confirm("恢复默认内容？当前所有编辑将被清除。")) resetContent(); };
+  $("backTop").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  document.addEventListener("click", e => {
+    const wrap = e.target && e.target.closest ? e.target.closest(".theme-wrap") : null;
+    if (!wrap) Array.from(document.querySelectorAll(".theme-menu")).forEach(m => m.hidden = true);
+  });
+
+  if (window.innerWidth < 900) { clockEl.classList.add("collapsed"); $("cToggle").textContent = "▴"; }
+  updateActiveLab();
+  updateClock();
+  updateScrollUI();
+})();
+</script>
+</body>
+</html>
