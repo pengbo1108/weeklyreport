@@ -239,7 +239,7 @@
   .lab-head h2 { font-size: 18px; font-weight: var(--head-weight); letter-spacing: var(--letter); }
   .lab-head .meta { font-size: 13px; color: var(--ink-2); }
   .lab-head .budget {
-    font-size: 12px; font-weight: 600; color: var(--ink-2);
+    font-size: 13px; font-weight: 400; color: var(--ink-2); font-variant-numeric: tabular-nums;
     background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 4px 12px;
   }
   .lab-head .used {
@@ -392,7 +392,6 @@
   @media (min-width: 900px) {
     .topbar-inner { padding-right: calc(24px + var(--clock-reserve)); }
     .banner-inner { padding-right: calc(24px + var(--clock-reserve)); }
-    .lab-head { padding-right: calc(18px + var(--clock-reserve)); }
   }
   @media (max-width: 640px) {
     #clock { right: 10px; top: 10px; width: 168px; }
